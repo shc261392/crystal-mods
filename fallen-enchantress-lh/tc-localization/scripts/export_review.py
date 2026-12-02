@@ -47,7 +47,13 @@ NAME_FILE_HINTS = (
 def is_name_like(text: str) -> bool:
     if not text or not any(c.isalpha() for c in text):
         return False
-    return not text.startswith(("%", "+", "-"))
+    if text.startswith(("%", "+", "-")):
+        return False
+    if "_" in text and " " not in text:  # internal tile/entity IDs
+        return False
+    if text.lower().endswith((".png", ".xml", ".dds", ".tga", ".jpg")):
+        return False
+    return True
 
 
 def esc(value: str) -> str:
