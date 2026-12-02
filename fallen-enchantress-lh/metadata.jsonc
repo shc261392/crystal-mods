@@ -1,0 +1,55 @@
+// Fallen Enchantress: Legendary Heroes — game metadata
+//
+// pcgw-fetch could not parse either target page (PCGW returns
+// "has no Infobox_game data" for this article), so every field here is
+// hand-verified against the local Steam install, the PCGW article, GOG and
+// SteamDB. Treat this file as manual until the fetcher supports the page.
+{
+  "$schema": "../docs/schemas/game-metadata.schema.json",
+  "pcgwPage": "Fallen Enchantress: Legendary Heroes",
+  "displayName": "Fallen Enchantress: Legendary Heroes",
+  "released": "2013-05-22",
+  "developers": [
+    "Stardock Entertainment"
+  ],
+  "publishers": [
+    "Stardock Entertainment"
+  ],
+  "engine": [
+    "Kumquat"
+  ],
+  "graphicsApi": [
+    "Direct3D 9"
+  ],
+  "stores": {
+    "steam": {
+      "appId": "228260",
+      "_manual": true
+    },
+    "gog": {
+      "productId": "1449593992",
+      "_manual": true
+    },
+    "epic": null,
+    "ubisoft": null,
+    "microsoft": null
+  },
+  "os": {
+    "windows": "primary",
+    "linuxProton": "supported",
+    "macos": "unsupported"
+  },
+  "modding": {
+    "framework": null,
+    "vortexExtension": false
+  },
+  "links": {
+    "pcgw": "https://www.pcgamingwiki.com/wiki/Fallen_Enchantress%3A_Legendary_Heroes",
+    "nexus": "https://www.nexusmods.com/fallenenchantresslegendaryheroes",
+    "_manual": true
+  },
+  // ProtonDB: 30 reports, tier silver, best reported platinum (2026-12-02).
+  "_source": "manual",
+  "_manual": true,
+  "_fetchedAt": "2026-12-02T00:00:00Z"
+}

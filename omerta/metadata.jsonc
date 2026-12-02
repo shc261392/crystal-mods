@@ -1,0 +1,54 @@
+// Omerta: City of Gangsters — game metadata
+//
+// pcgw-fetch could not parse the PCGW article ("has no Infobox_game data"),
+// so every field here is hand-verified against the local Steam install, GOG
+// and the PCGW article.
+{
+  "$schema": "../docs/schemas/game-metadata.schema.json",
+  "pcgwPage": "Omerta: City of Gangsters",
+  "displayName": "Omerta: City of Gangsters",
+  "released": "2013-01-31",
+  "developers": [
+    "Haemimont Games"
+  ],
+  "publishers": [
+    "Kalypso Media"
+  ],
+  "engine": [
+    "Sol"
+  ],
+  "graphicsApi": [
+    "Direct3D 9"
+  ],
+  "stores": {
+    "steam": {
+      "appId": "208520",
+      "_manual": true
+    },
+    "gog": {
+      "productId": "1207659157",
+      "_manual": true
+    },
+    "epic": null,
+    "ubisoft": null,
+    "microsoft": null
+  },
+  "os": {
+    "windows": "primary",
+    "linuxProton": "supported",
+    "macos": "supported"
+  },
+  "modding": {
+    "framework": null,
+    "vortexExtension": false
+  },
+  "links": {
+    "pcgw": "https://www.pcgamingwiki.com/wiki/Omerta%3A_City_of_Gangsters",
+    "nexus": "https://www.nexusmods.com/omertacityofgangsters",
+    "_manual": true
+  },
+  // ProtonDB: 12 reports, tier gold, best reported platinum (2026-12-02).
+  "_source": "manual",
+  "_manual": true,
+  "_fetchedAt": "2026-12-02T00:00:00Z"
+}
