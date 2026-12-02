@@ -50,6 +50,13 @@ The extension does **not** rebuild HPKs. Mod authors build archives with the
 trees. A bare `English.hpk` at the archive root is rejected because its
 destination is ambiguous.
 
+## Traditional Chinese patch
+
+The companion pipeline in [`../tc-localization/`](../tc-localization/README.md)
+builds a zh-TW zip (`Local/English.hpk`, `Packs/Fonts.hpk`,
+`Packs/CommonAssets.hpk`). Install it as a normal mod through this extension;
+the generic installer recognises every path in that package.
+
 ## Building
 
 ```bash

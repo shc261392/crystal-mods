@@ -1,0 +1,66 @@
+# src	tgt
+# Omerta: City of Gangsters — manual glossary (takes precedence).
+# Keep proper nouns and Prohibition-era terms consistent across 6.9k strings.
+
+# Title and places
+Omerta	Omerta
+City of Gangsters	黑幫之城
+Atlantic City	大西洋城
+Chicago	芝加哥
+New York	紐約
+Innsmouth	印斯茅斯
+
+# People and organisations
+gangster	黑幫分子
+mobster	黑幫分子
+bootlegger	私酒販
+boss	老大
+crew	手下
+gang	幫派
+hood	混混
+police	警察
+cop	警察
+FBI	FBI
+precinct	警局
+
+# Prohibition-era locations and businesses
+speakeasy	地下酒吧
+brewery	釀酒廠
+distillery	蒸餾廠
+casino	賭場
+warehouse	倉庫
+dock	碼頭
+hotel	飯店
+restaurant	餐廳
+bar	酒吧
+racket	不法生意
+turf	地盤
+district	地區
+sector	區域
+mission	任務
+objective	目標
+
+# Goods and money
+liquor	烈酒
+whiskey	威士忌
+beer	啤酒
+cigar	雪茄
+income	收入
+profit	利潤
+heat	風聲
+
+# Interface
+Continue	繼續
+New Game	新遊戲
+Load Game	載入遊戲
+Save Game	儲存遊戲
+Options	選項
+Settings	設定
+Quit	離開
+Cancel	取消
+Confirm	確認
+Tutorial	教學
+Multiplayer	多人遊戲
+Single Player	單人遊戲
+Difficulty	難度
+Controls	操作

@@ -40,7 +40,7 @@
   },
   "modding": {
     "framework": null,
-    "vortexExtension": false
+    "vortexExtension": true
   },
   "links": {
     "pcgw": "https://www.pcgamingwiki.com/wiki/Omerta%3A_City_of_Gangsters",

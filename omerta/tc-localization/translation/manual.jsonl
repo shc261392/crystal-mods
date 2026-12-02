@@ -1,0 +1,42 @@
+{"id": "37cdf17d3b22b584", "text": "法蘭西斯‧約翰森出生於麻薩諸塞州印斯茅斯的一個貧困家庭，並在那裡長大。由於家族中藏有黑暗秘密的強烈謠言，加上其他孩子不斷欺凌他——他們根據當地民間傳說中的一種生物，替他取了「魚人」這個綽號——法蘭西斯被社會排斥。有人說這個綽號很適合他，因為他是個蒼白、消瘦的小伙子，每晚都夢見可怕的生物來抓他。\n\n歲月流逝，男孩的精神狀況日益惡化。在一次暴力爆發後，他被關進了精神病院。對法蘭西斯而言，殘酷的院方人員與每晚糾纏他的夢魘生物沒有兩樣。他再也受不了了。某天夜裡，精神病院起火，法蘭西斯趁機逃走。他在一艘漁船上找到工作，隨著船在海上漂泊多年。\n\n某天，法蘭西斯發現自己躺在大西洋城的海岸上，完全不知道船員和船隻發生了什麼事。他接下了找到的第一份工作，很快開始為當地幫派執行危險任務，因為對一個戰勝內心惡魔的人來說，死亡的恐懼已不算什麼。然而，法蘭西斯始終擺脫不了一個念頭：有異形生物在監視他，想傷害他，因為他知道牠們存在的黑暗秘密。"}
+{"id": "0d7ef70cdc68e680", "text": "Alexy「Whitey」Lieven 是一名白衛軍士兵，在俄羅斯內戰期間逃離俄羅斯。起初，他看到在美國為同胞提供伏特加的機會。後來禁酒令實施，他欣然將其視為進一步獲利的契機。"}
+{"id": "8858e199cca28f16", "text": "啤酒利潤 +<income_increase_percent>%"}
+{"id": "637b812441d15be3", "text": "每分鐘額外販售 <beer_amount> 啤酒"}
+{"id": "02547826f9f88e99", "text": "每分鐘多販售 <medicinal_liquor_delta> 烈酒"}
+{"id": "a640b279f63f4ac1", "text": "烈酒利潤 <income_increase_percent>%"}
+{"id": "c60687d227b291fc", "text": "額外以 $<dirty_amount> 販售 <liquor_amount> 烈酒。"}
+{"id": "9ece95556282defe", "text": "啤酒終身產量 <VStart><lifetime_beer><VEnd>"}
+{"id": "f4263b01a55150e6", "text": "每日收入 <VStart>$<daily_income><VEnd>"}
+{"id": "c861e6df5556885f", "text": "終身收入 <VStart>$<lifetime_income><VEnd>"}
+{"id": "5ec9cb38736674a7", "text": "每日烈酒銷售<VStart><daily_liquor><VEnd>"}
+{"id": "868304eca4d008f0", "text": "每日啤酒銷售<VStart><daily_beer><VEnd>"}
+{"id": "7db3384c376d27e5", "text": "每日烈酒產量 <VStart><daily_liquor><VEnd>"}
+{"id": "dbdfb8b7d01dbfa8", "text": "終身烈酒產量 <VStart><lifetime_liquor><VEnd>"}
+{"id": "b111685b35487113", "text": "每日烈酒消耗 <VStart><daily_liquor><VEnd>"}
+{"id": "5f51362f5173b24d", "text": "每日啤酒消耗 <VStart><daily_beer><VEnd>"}
+{"id": "247928b88066bfe6", "text": "每日收入 <VStart>$$<daily_income><VEnd>"}
+{"id": "98b698f005133d67", "text": "終身收入 <VStart>$$<lifetime_income><VEnd>"}
+{"id": "b7f75d943531134a", "text": "終身啤酒走私量<VStart><lifetime_beer><VEnd>"}
+{"id": "5da3159035414487", "text": "終身烈酒走私量<VStart><lifetime_liquor><VEnd>"}
+{"id": "847ea10f07541c8e", "text": "每日利息 <VStart>$<daily_income><VEnd>"}
+{"id": "80bd90f56c833ef9", "text": "終身利息 <VStart>$<lifetime_income><VEnd>"}
+{"id": "42bf3e3722344e5c", "text": "<imagescale 56><DirtyMoney><dirty><tab 60><CleanMoney> <clean><tab 120><Like><liked><tab 180><Fear><feared>"}
+{"id": "12a25a17c3e61e93", "text": "<imagescale 56><Storage><used>/<total><tab 60><Beer><beer_val><tab 120><Liquor><liq_val><tab 180><Firearms><gun_val>"}
+{"id": "70c39576794444ef", "text": "增加 <liquor> 烈酒、<beer> 啤酒與 <firearms> 槍械"}
+{"id": "ccf2ff5c453d110e", "text": "<boss_name> 已死亡。您輸了。"}
+{"id": "897bdcd8a4def9f8", "text": "突襲 <title> 以獲得 <beer_gain_2> 啤酒並提升風聲。被突襲的生意事後可能破產。"}
+{"id": "fc749600776d0120", "text": "突襲 <title> 以獲得 <liquor_gain_2> 烈酒並提升風聲。被突襲的生意事後可能破產。"}
+{"id": "3c36845d62c250d8", "text": "每日產量（生意）：<produce_beer>\n每日消耗（生意）：<consume_beer>\n每日結餘：<beer>"}
+{"id": "0f4f2167da79644b", "text": "每日產量（生意）：<produce_liquor>\n每日消耗（生意）：<consume_liquor>\n每日結餘：<liquor>"}
+{"id": "d5233d1763265d71", "text": "<choose mission>"}
+{"id": "0c895e1d80593ca0", "text": "<bossname>, <district>"}
+{"id": "f571394062aa727c", "text": "<district>, <date>"}
+{"id": "2961077d2b962533", "text": "1<newline>2<newline>3<newline>1<newline>2<newline>3<newline>1<newline>2<newline>3<newline>1<newline>2<newline>3<newline>1<newline>2<newline>3"}
+{"id": "b1737b7eaab9b942", "text": "讓一棟建築達到 200% 效率"}
+{"id": "4f0f30ca949c2ce9", "text": "突襲 <title> 以獲得 <beer_gain_2> 啤酒。被突襲的生意事後可能破產。"}
+{"id": "f845757062af0bad", "text": "當然，老媽，把錢拿去吧（-$1000，+10 同情）"}
+{"id": "3c42c526457045da", "text": "這群勉強算是幫派的地方混混聽命於麥蓋爾家族，但現在他們在破壞我們的行動前會三思。我承認，關於大西洋城的運作方式，我還有很多要學。\n\n效果：地方幫派較不具攻擊性"}
+{"id": "0753303df1c088bb", "text": "很高興終於能親自見到您，老闆先生！Hikaro Eda 先生致上最誠摯的問候。他深信您有能力在大西洋城打造最棒的賭博網絡。"}
+{"id": "e09f87c68f04bb6b", "text": "在單一回合內用火焰噴射器點燃 5 名敵人"}
+{"id": "85a20641ff726dd6", "text": "點擊上方有帽子標誌的建築物以選擇藏身處，並查看更多資訊。\n\n目標：選擇你的藏身處"}
+{"id": "c041abe00ecb9dbe", "text": "發生未指定的錯誤（代碼 %s1）。遊戲即將關閉。"}

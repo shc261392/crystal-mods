@@ -1,0 +1,73 @@
+# src	tgt
+# Fallen Enchantress: Legendary Heroes — manual glossary (takes precedence).
+# Keep proper nouns and game concepts consistent across 11k strings.
+
+# Titles and setting
+Fallen Enchantress	墮落女巫
+Legendary Heroes	傳奇英雄
+Legendary Hero	傳奇英雄
+Enchantress	女巫
+Elemental	元素
+Sovereign	君主
+Champion	勇士
+
+# Currencies and resources
+Gildar	吉爾達
+Mana	法力
+Essence	精華
+Shard	碎片
+Material	材料
+Crystal	水晶
+
+# Strategy layer
+Faction	陣營
+Empire	帝國
+Kingdom	王國
+City	城市
+Settlement	聚落
+Population	人口
+Growth	成長
+Production	生產
+Research	研究
+Influence	影響力
+Prestige	威望
+Unrest	動盪
+Diplomacy	外交
+Alliance	聯盟
+Treaty	條約
+
+# Units and combat
+Unit	單位
+Hero	英雄
+Spell	法術
+Ability	能力
+Perk	特長
+Trait	特質
+Artifact	神器
+Enchantment	附魔
+Summon	召喚
+Damage	傷害
+Dodge	閃避
+Accuracy	命中
+Resistance	抗性
+Initiative	先攻
+Movement	移動
+Health	生命
+Attack	攻擊
+Defense	防禦
+
+# Interface
+Continue	繼續
+New Game	新遊戲
+Load Game	載入遊戲
+Save Game	儲存遊戲
+Options	選項
+Settings	設定
+Quit	離開
+Cancel	取消
+Confirm	確認
+Tutorial	教學
+Multiplayer	多人遊戲
+Single Player	單人遊戲
+Difficulty	難度
+Controls	操作

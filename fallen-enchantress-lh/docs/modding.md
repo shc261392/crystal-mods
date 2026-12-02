@@ -220,23 +220,30 @@ Design consequence: **do not implement the zh-TW patch as a `Mods/` overlay.**
 Replace `data/English` files. Use the `Mods/` overlay only for content mods
 (new maps, new units) where adding files is the point.
 
-## 7. Translation pipeline (proposed, not yet built)
+## 7. Translation pipeline (implemented)
 
-1. Snapshot the vanilla `data/English` tree for the exact build ID; keep it as
-   the diff base (never edit it in place without a backup).
-2. Extract translatable units:
-   - `elemental.str` → key/value TSV (skip keys, keep `%s`/`%d`/`%i`).
-   - XML → per-file list of `<Translate>` fields, preserving element order and
-     encoding.
-3. Translate to zh-TW with a glossary (unit names, spell schools, factions).
-4. Rebuild each file in its original encoding/line endings; diff to prove only
-   text nodes changed (byte-level check on non-text regions).
-5. Validate: XML well-formedness, placeholder parity per string, no empty
-   translations, no code-page loss.
-6. Test load: new game, existing save, all UI screens, tooltips, combat log,
-   quest text, and a font-fallback pass.
-7. Package as a Vortex mod (see `vortex-extension.md`) plus a standalone zip
-   that mirrors the game root, with an uninstall/backup manifest.
+The pipeline lives in [`../tc-localization/`](../tc-localization/README.md):
+
+1. `scripts/extract.py` reads the installed build read-only, extracts the
+   `<Translate>` fields (excluding `FileName`, which names music assets) and
+   `elemental.str` key/value pairs, and writes `source.jsonl` plus a
+   `layout.json` with per-file SHA-256 hashes and element ordinals.
+2. `bulk_translate.py` translates with a glossary, protecting `%s`/`%d`,
+   `{0}`, `<tags>` and newlines; `to_traditional.py` applies OpenCC `s2twp`.
+3. `scripts/apply.py` verifies each source hash, replaces only the matched text
+   spans, rewrites translated XML/STR as UTF-8, and checks the tag sequence and
+   placeholder tokens afterwards.
+4. `scripts/build_font_assets.py` writes the Noto Sans TC subsets,
+   `Fonts/Register.ini` and `FontSwap.ini`.
+5. `make build` produces a deterministic Vortex zip that mirrors the game root.
+
+The binary evidence for UTF-8 is in `LegendaryHeroes.exe`: its string conversion
+helper calls `MultiByteToWideChar` with code page `0xFDE9` (65001/UTF-8), and
+`SDNXLFonts.dll` contains `UTF-8`/`UTF-16LE` strings.
+
+In-game checks from the original plan remain the release gate: new game,
+existing save, all UI screens, tooltips, combat log, quest text, and a
+font-fallback pass.
 
 ## 8. Open questions
 

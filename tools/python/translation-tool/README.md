@@ -63,3 +63,33 @@ moves `pending → translated`; `tl review` moves `translated → reviewed`
 - `json` — single object, `{id: target}`.
 - `autotranslator` — XUnity AutoTranslator `source=target` lines, with
   `\r` / `\n` / `=` escaping.
+
+## Bulk translation (stdlib scripts)
+
+The `scripts/` folder holds helpers that run without the package's CLI
+dependencies and are used by the game TC pipelines:
+
+```sh
+# Batch Google Translate, protect glossary/markup/placeholders, checkpoint
+python3 scripts/bulk_translate.py <project-dir> --batch-size 40 --delay 0.3
+
+# Convert Google's occasional Simplified output to Taiwan Traditional
+python3 scripts/to_traditional.py <project-dir>
+
+# Structural QA: leftover tokens, placeholder/tag order, control chars
+python3 scripts/qa.py <project-dir>
+```
+
+`bulk_translate.py` writes the same `state.jsonl` format as `tl translate`, so
+`tl status/review/export` still work. It skips units that already have machine
+output (use `--redo` to overwrite), saves after every batch, and writes
+`failures.jsonl` for units whose placeholders were damaged.
+
+Protection covers glossary terms (whole-word, plural/possessive),
+`%s`/`%d`-style placeholders, `{0}` tokens, `<tags>`, literal `\n`/`\r`/`\t`
+and real newlines. Leading/trailing whitespace is preserved and Google's
+spaces around CJK text are tidied after restore.
+
+`to_traditional.py` and `qa.py` need `opencc-python-reimplemented`; the other
+scripts are stdlib-only. Tests live in `tests/` and run with
+`python3 -m unittest discover -s tests`.

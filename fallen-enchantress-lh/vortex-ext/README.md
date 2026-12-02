@@ -69,6 +69,13 @@ The overlay heuristic is conservative: every top-level folder must be one of
 patch that only touches those folders is currently classified as overlay
 content. Adjust the mapping after inspecting real community archives.
 
+## Traditional Chinese patch
+
+The companion pipeline in [`../tc-localization/`](../tc-localization/README.md)
+builds a zh-TW replacement zip (`data/English`, `Fonts/`, `FontSwap.ini`).
+Install it as a normal mod through this extension; the game-root installer
+recognises every path in that package.
+
 ## Building
 
 ```bash

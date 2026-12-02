@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Apply translated strings to copies of the FE game files.
+
+Reads the read-only game install plus ``layout.json`` and the translation
+state, and writes a mod payload tree (default ``payload/``) containing only the
+files that actually changed:
+
+  payload/data/English/**.xml      (rewritten as UTF-8)
+  payload/data/English/elemental.str
+
+The game install is never modified.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from fe_common import (
+    decode_str,
+    decode_xml,
+    iter_xml_matches,
+    render_str_value,
+    scan_str,
+    set_xml_encoding,
+    sha256_bytes,
+    translate_tags,
+    xml_escape,
+    xml_unescape,
+)
+
+
+def load_state(path: Path, require_final: bool) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for line in path.read_text("utf-8").splitlines():
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        text = rec.get("manual") if rec.get("manual") is not None else rec.get("machine")
+        if not text:
+            continue
+        if require_final and rec.get("status") != "final":
+            continue
+        out[rec["id"]] = text
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--game-dir", required=True, type=Path)
+    ap.add_argument("--layout", type=Path, default=Path("layout.json"))
+    ap.add_argument("--state", type=Path, default=Path("translation/state.jsonl"))
+    ap.add_argument("--out", type=Path, default=Path("payload"))
+    ap.add_argument("--require-final", action="store_true")
+    args = ap.parse_args()
+
+    game_dir = args.game_dir.resolve()
+    layout = json.loads(args.layout.read_text("utf-8"))
+    data_dir = game_dir / layout["data_subdir"]
+    state = load_state(args.state, args.require_final)
+
+    files_written = 0
+    units_applied = 0
+    units_missing = 0
+    changed_units = 0
+
+    for rel, meta in sorted(layout["files"].items()):
+        src = data_dir / rel
+        raw = src.read_bytes()
+        if sha256_bytes(raw) != meta["sha256"]:
+            ap.error(f"source changed since extraction: {rel} (re-run extract.py)")
+        text, _ = decode_xml(raw)
+        tags = translate_tags(text)
+        all_matches = iter_xml_matches(text, tags)
+        matches = [m for m in all_matches if xml_unescape(m.inner).strip()]
+        if len(matches) != len(meta["items"]):
+            ap.error(f"layout mismatch for {rel}: {len(matches)} != {len(meta['items'])}")
+
+        replacements = []
+        for item, match in zip(meta["items"], matches, strict=True):
+            if item["tag"] != match.tag:
+                ap.error(f"tag mismatch in {rel} at ordinal {item['ordinal']}: {match.tag} != {item['tag']}")
+            target = state.get(item["unit"])
+            changed_units += 1
+            if target is None:
+                units_missing += 1
+                continue
+            units_applied += 1
+            replacements.append((match.start, match.end, xml_escape(target)))
+
+        if replacements:
+            for start, end, value in reversed(replacements):
+                text = text[:start] + value + text[end:]
+            text = set_xml_encoding(text)
+            dest = args.out / layout["data_subdir"] / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(text, encoding="utf-8", newline="")
+            # Cheap structural check: the tag sequence must be unchanged.
+            check = dest.read_text("utf-8")
+            if [m.tag for m in iter_xml_matches(check, tags)] != [m.tag for m in all_matches]:
+                ap.error(f"verification failed after writing {rel}")
+            if "⟦" in check or "⟧" in check:
+                ap.error(f"unrestored placeholder in {rel}")
+            files_written += 1
+
+    str_meta = layout["str"]["elemental.str"]
+    str_src = data_dir / "elemental.str"
+    str_raw = str_src.read_bytes()
+    if sha256_bytes(str_raw) != str_meta["sha256"]:
+        ap.error("elemental.str changed since extraction (re-run extract.py)")
+    str_text = decode_str(str_raw)
+    entries = scan_str(str_text)
+    by_slot = {(i["section"], i["key"], i["occurrence"]): i["unit"] for i in str_meta["items"]}
+    lines = str_text.split("\r\n")
+    str_changed = 0
+    for entry in entries:
+        uid = by_slot.get((entry.section, entry.key, entry.occurrence))
+        changed_units += 1
+        if uid is None:
+            # Layout items only exist for non-empty values; an empty source
+            # entry is not an untranslated string.
+            if entry.value.strip():
+                units_missing += 1
+            continue
+        target = state.get(uid)
+        if target is None:
+            units_missing += 1
+            continue
+        units_applied += 1
+        lines[entry.line_index] = render_str_value(entry, target)
+        str_changed += 1
+    if str_changed:
+        dest = args.out / layout["data_subdir"] / "elemental.str"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes("\r\n".join(lines).encode("utf-8"))
+        files_written += 1
+
+    print(f"State entries usable : {len(state)}")
+    print(f"Units applied        : {units_applied} / {changed_units}")
+    print(f"Units still English  : {units_missing}")
+    print(f"Files written        : {files_written}")
+    print(f"Payload              : {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

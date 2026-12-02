@@ -211,22 +211,28 @@ OFL 1.1); keep the licence file in the mod zip.
   so the base `Local/English.hpk` covers DLC text as well.
 - No official mod loader, no Steam Workshop, no mod manifest format was found.
 
-## 6. Translation pipeline (proposed)
+## 6. Translation pipeline (implemented)
 
-1. Extract `Local/English.hpk` from the exact installed build (`157403` at the
-   time of writing) into a work folder.
-2. Parse `CurrentLanguage/Game.csv` with a real CSV parser; export
-   `ID,Text,Location,Context` to the translator, keeping row order.
-3. Translate to zh-TW, preserving tags/placeholders and quoting.
-4. Re-import into the original CSV (only `Text` changed), then diff row count,
-   column count and every non-`Text` field against the original.
-5. Rebuild `English.hpk` with `hpk create` using the default compression
-   extensions, and verify with `hpk list` + `hpk extract` that the CSV inflates
-   byte-identically to the edited file.
-6. Font step (see §4), then package as a Vortex mod (see
-   `vortex-extension.md`).
-7. In-game checks: main menu, campaign mission 1, tooltips, subtitles, combat
-   chatter, DLC mission, save/load, language-agnostic UI.
+The pipeline lives in [`../tc-localization/`](../tc-localization/README.md):
+
+1. `scripts/extract.py` runs `hpk extract` on the installed build read-only,
+   parses `CurrentLanguage/Game.csv` with a real CSV parser, deduplicates the
+   `Text` column, and writes `source.jsonl` plus a `layout.json` with the CSV
+   SHA-256 and row-to-unit map.
+2. `bulk_translate.py` translates with a glossary, protecting `<tags>`, `%s1`
+   placeholders, `{0}` tokens and newlines; `to_traditional.py` applies OpenCC
+   `s2twp`.
+3. `scripts/apply.py` verifies the CSV hash, changes only `Text`, rebuilds
+   `Local/English.hpk` with `hpk create` (default Omerta compression list), and
+   extracts it again to verify every translated row.
+4. `scripts/build_font_assets.py` replaces the Gnuolane/Cyrillic/Droid members
+   with renamed Noto Sans TC instances and repacks `Packs/Fonts.hpk` and
+   `Packs/CommonAssets.hpk`.
+5. `make build` produces a deterministic Vortex zip.
+
+In-game checks remain the release gate: main menu, campaign mission 1,
+tooltips, subtitles, combat chatter, DLC mission, save/load and the font
+fallback pass.
 
 ## 7. Open questions
 
