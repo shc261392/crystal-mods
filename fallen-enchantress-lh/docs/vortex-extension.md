@@ -1,6 +1,8 @@
 # Vortex extension design — Fallen Enchantress: Legendary Heroes
 
-Status: design only, 2026-12-02. No extension code exists in this folder yet.
+Status: implemented in [`../vortex-ext/`](../vortex-ext/) as a v0.1.0 scaffold
+(2026-12-02). The design below is the reference for that code; live-Vortex
+testing is still pending (see the checklist in section 8).
 The API facts below were checked against the Vortex source
 (`Nexus-Mods/vortex`, `master`, December 2026) and against the working
 Dawn of War extension in `dawn-of-war-de/vortex-ext/`.

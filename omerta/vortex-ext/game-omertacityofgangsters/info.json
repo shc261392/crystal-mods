@@ -1,0 +1,7 @@
+{
+  "name": "Omerta: City of Gangsters",
+  "author": "Shado & Community",
+  "version": "0.1.0",
+  "description": "Adds Vortex support for Omerta: City of Gangsters (Steam 208520). Deploys translation, font and data patches that mirror the game root (Local/, Packs/, Dlc/).",
+  "url": "https://github.com/shc261392/crystal-mods/tree/main/omerta/vortex-ext"
+}

@@ -1,6 +1,8 @@
 # Vortex extension design — Omerta: City of Gangsters
 
-Status: design only, 2026-12-02. No extension code exists in this folder yet.
+Status: implemented in [`../vortex-ext/`](../vortex-ext/) as a v0.1.0 scaffold
+(2026-12-02). The design below is the reference for that code; live-Vortex
+testing is still pending (see the checklist in section 8).
 Vortex API facts were checked against `Nexus-Mods/vortex` (`master`, December
 2026) and the working extension in `dawn-of-war-de/vortex-ext/`.
 

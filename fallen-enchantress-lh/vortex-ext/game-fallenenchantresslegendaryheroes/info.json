@@ -1,0 +1,7 @@
+{
+  "name": "Fallen Enchantress: Legendary Heroes",
+  "author": "Shado & Community",
+  "version": "0.1.0",
+  "description": "Adds Vortex support for Fallen Enchantress: Legendary Heroes (Steam 228260). Deploys data/font replacement mods into the game root and content mods into the Documents Mods overlay.",
+  "url": "https://github.com/shc261392/crystal-mods/tree/main/fallen-enchantress-lh/vortex-ext"
+}
