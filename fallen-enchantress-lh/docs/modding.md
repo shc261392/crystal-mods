@@ -236,21 +236,28 @@ The pipeline lives in [`../tc-localization/`](../tc-localization/README.md):
 2. `bulk_translate.py` translates with a glossary, protecting `%s`/`%d`,
    `{0}`, `<tags>` and newlines; `to_traditional.py` applies OpenCC `s2twp`.
 3. `scripts/apply.py` verifies each source hash, replaces only the matched text
-   spans, rewrites XML as UTF-8 and `elemental.str` as CP950 (the system ACP),
-   and checks the tag sequence and placeholder tokens afterwards. It prefers
-   Vortex's `.vortex_backup` files when present, so it can rebuild while a
-   previous patch is deployed.
+   spans, rewrites both XML and `elemental.str` as CP950 (the system ACP; XML
+   declaration changed to `cp950`), and checks the tag sequence and placeholder
+   tokens afterwards. It prefers Vortex's `.vortex_backup` files when present,
+   so it can rebuild while a previous patch is deployed.
 4. `scripts/build_font_assets.py` writes the Noto Sans TC subsets,
    `Fonts/Register.ini` and `FontSwap.ini`.
 5. `make build` produces a deterministic Vortex zip that mirrors the game root.
 
-There are two text paths. XML is parsed with its declared encoding (UTF-8
-works; the game ships 15 UTF-8 XML files). `elemental.str` is converted through
-the C locale: `LegendaryHeroes.exe` imports `___lc_codepage_func`, and the
-narrow→wide facet passes the locale code page to `MultiByteToWideChar`. The
-target Windows reports ACP `950` / locale `0404` (zh-TW), so `.str` is written as
-CP950. The exe's separate UTF-8 helper (`MultiByteToWideChar(CP_UTF8, …)`, code
-page `0xFDE9`) covers the XML side, not the `.str` table.
+The engine uses pugixml (`pug::xml_parser`). XML bytes are parsed leniently and
+the UI then converts narrow text through the C locale:
+`LegendaryHeroes.exe` imports `___lc_codepage_func`, and the narrow→wide facet
+passes the locale code page to `MultiByteToWideChar`. The target Windows reports
+ACP `950` / locale `0404` (zh-TW). The CP950 `.str` fixed the main menu
+(2026-12-03); the scenario/new-game XML screens were still garbled with UTF-8
+XML, so v0.1.2 writes XML as CP950 as well. The exe's separate UTF-8 helper
+(`MultiByteToWideChar(CP_UTF8, …)`, code page `0xFDE9`) covers other data, not
+this UI text path.
+
+The declared XML encoding is set to `cp950`. Pugixml ignores the declaration's
+encoding (it only auto-detects a BOM), so the text bytes pass through unchanged;
+this keeps the file self-consistent for editors. If a future engine build makes
+pugixml strict, use `XML_ENCODING=utf-8` and revisit the UI conversion.
 
 In-game checks from the original plan remain the release gate: new game,
 existing save, all UI screens, tooltips, combat log, quest text, and a

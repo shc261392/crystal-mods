@@ -61,6 +61,11 @@ def main() -> int:
         default="cp950",
         help="Encoding for elemental.str (the game uses the system ANSI code page; 950 on zh-TW)",
     )
+    ap.add_argument(
+        "--xml-encoding",
+        default="cp950",
+        help="Encoding for translated XML (the UI narrow-string path also uses the ANSI code page)",
+    )
     ap.add_argument("--no-backup", action="store_true", help="Ignore .vortex_backup sources")
     args = ap.parse_args()
 
@@ -115,12 +120,17 @@ def main() -> int:
         if replacements:
             for start, end, value in reversed(replacements):
                 text = text[:start] + value + text[end:]
-            text = set_xml_encoding(text)
+            text = set_xml_encoding(text, args.xml_encoding)
             dest = args.out / layout["data_subdir"] / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(text, encoding="utf-8", newline="")
+            try:
+                data = text.encode(args.xml_encoding)
+            except UnicodeEncodeError as exc:
+                ap.error(f"cannot encode {rel} as {args.xml_encoding}: {exc}")
+                raise AssertionError("unreachable") from exc
+            dest.write_bytes(data)
             # Cheap structural check: the tag sequence must be unchanged.
-            check = dest.read_text("utf-8")
+            check = data.decode(args.xml_encoding)
             if [m.tag for m in iter_xml_matches(check, tags)] != [m.tag for m in all_matches]:
                 ap.error(f"verification failed after writing {rel}")
             if "⟦" in check or "⟧" in check:

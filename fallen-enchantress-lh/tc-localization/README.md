@@ -64,7 +64,7 @@ make fontenv
 make fonts FONT_PYTHON=.venv-font/bin/python
 ```
 
-Output: `dist/fallen-enchantress-lh-tc-v0.1.1.zip`.
+Output: `dist/fallen-enchantress-lh-tc-v0.1.2.zip`.
 
 `make build` is the single canonical command for a release; it is deterministic
 (sorted zip entries, fixed 1980 timestamps).
@@ -98,17 +98,21 @@ uv run tl export translation --out /tmp/zh-TW.json --format json
 ## Encoding
 
 - The shipped XML is ISO-8859-1 (1,851 files) or UTF-8 (15 files). Translated
-  files are written as UTF-8 and their declaration is changed accordingly; the
-  XML parser honours the declaration.
-- `elemental.str` is **CP950 (Big5)** with CRLF, not UTF-8. In-game testing on
-  2026-12-03 showed the UTF-8 `.str` rendered as garbled CJK/`?` boxes. The game
-  converts narrow strings with the system ANSI code page: it imports
-  `___lc_codepage_func` and the string-conversion facet passes the locale code
-  page to `MultiByteToWideChar`. On the target Windows install the registry
-  reports ACP `950` and locale `0404` (zh-TW), so the file is written as CP950.
-- `make build` uses `STR_ENCODING=cp950` by default. For a different ANSI code
-  page (e.g. zh-CN 936) pass `STR_ENCODING=936`; the canonical zh-TW release
-  uses the default.
+  XML is written as **CP950** with `encoding="cp950"` in the declaration.
+- `elemental.str` is **CP950 (Big5)** with CRLF, not UTF-8.
+- Why: the game converts narrow strings with the system ANSI code page. It
+  imports `___lc_codepage_func`, and the narrow→wide facet passes the locale
+  code page to `MultiByteToWideChar`. The target Windows install reports ACP
+  `950` and locale `0404` (zh-TW). A UTF-8 `.str` was observed in-game as
+  garbled CJK/`?` boxes on 2026-12-03; the CP950 `.str` fixed the main menu.
+  The XML files are parsed by pugixml, which is lenient about the byte stream;
+  the UI then converts the stored narrow text through the same ACP path, so XML
+  is written as CP950 too.
+- `make build` uses `STR_ENCODING=cp950` and `XML_ENCODING=cp950` by default.
+  For a different ANSI code page (e.g. zh-CN 936) pass `STR_ENCODING=936
+  XML_ENCODING=936`; the canonical zh-TW release uses the defaults.
+- The XML CP950 path is under in-game verification (scenario/new-game screens);
+  `make build XML_ENCODING=utf-8` restores the previous UTF-8 XML build.
 - The build prefers Vortex's `<file>.vortex_backup` sources when present, so it
   can rebuild while the previous patch is still deployed. A plain vanilla
   install works without backups.

@@ -8185,7 +8185,7 @@
 {"id": "fe614e9a094d2a39", "machine": "遊戲結束儲存", "manual": null, "status": "translated"}
 {"id": "a951a51f8f00e59e", "machine": "快速儲存", "manual": null, "status": "translated"}
 {"id": "69390e166570e5e9", "machine": "活動", "manual": null, "status": "translated"}
-{"id": "569aae5b47e464b8", "machine": "設想", "manual": null, "status": "translated"}
+{"id": "569aae5b47e464b8", "machine": "設想", "manual": "劇情模式", "status": "reviewed"}
 {"id": "560040c54a3bfeaf", "machine": "人工智慧", "manual": null, "status": "translated"}
 {"id": "7f30f7777e27d95e", "machine": "地圖尺寸：", "manual": null, "status": "translated"}
 {"id": "66208677916feb04", "machine": "活著的玩家：", "manual": null, "status": "translated"}
@@ -8401,9 +8401,9 @@
 {"id": "f808d5a9c8274c8d", "machine": "招募英雄", "manual": null, "status": "translated"}
 {"id": "066e5bafe4cd60cc", "machine": "%s 已同意與您一起參加 %ldg。你想付款嗎？", "manual": null, "status": "translated"}
 {"id": "6fe84bbf4fa7146e", "machine": "%s已同意加入您。", "manual": null, "status": "translated"}
-{"id": "d2c8059d0f80b120", "machine": "退出遊戲", "manual": null, "status": "translated"}
-{"id": "c88435117fcba0ea", "machine": "您確定要退出嗎？多轉幾圈也沒什麼壞處...", "manual": null, "status": "translated"}
-{"id": "ed360092de057027", "machine": "您確定要退出嗎？", "manual": null, "status": "translated"}
+{"id": "d2c8059d0f80b120", "machine": "退出遊戲", "manual": "退出遊戲", "status": "reviewed"}
+{"id": "c88435117fcba0ea", "machine": "您確定要退出嗎？多轉幾圈也沒什麼壞處...", "manual": "您確定要退出嗎？再多幾回合也無妨……", "status": "reviewed"}
+{"id": "ed360092de057027", "machine": "您確定要退出嗎？", "manual": "您確定要退出嗎？", "status": "reviewed"}
 {"id": "d2782be8cf73f90c", "machine": "離開遊戲", "manual": null, "status": "translated"}
 {"id": "37052c529e008429", "machine": "您即將放棄目前的多人遊戲，並將失去所有未儲存的進度。你想讓我做什麼？", "manual": null, "status": "translated"}
 {"id": "1eb3875013857d62", "machine": "開始教學遊戲？", "manual": null, "status": "translated"}
@@ -8505,12 +8505,12 @@
 {"id": "6bf5da9c080bee3a", "machine": "選項", "manual": null, "status": "translated"}
 {"id": "2c9c1f79142df1b6", "machine": "不可用", "manual": null, "status": "translated"}
 {"id": "eb27f66e325bd2a5", "machine": "您還沒有遇到任何其他派系。", "manual": null, "status": "translated"}
-{"id": "397cca76dc8c7c48", "machine": "在這種情況下沒有其他派系。", "manual": null, "status": "translated"}
+{"id": "397cca76dc8c7c48", "machine": "在這種情況下沒有其他派系。", "manual": "此劇情中沒有其他陣營。", "status": "reviewed"}
 {"id": "62bce9422ff2d14f", "machine": "主要的", "manual": null, "status": "translated"}
 {"id": "a73d59ca035556d6", "machine": "城市列表", "manual": null, "status": "translated"}
 {"id": "7e8548c30fef17f0", "machine": "經濟", "manual": null, "status": "translated"}
-{"id": "cebec1ed2a43b928", "machine": "情境日誌", "manual": null, "status": "translated"}
-{"id": "fa0b1504c9471e39", "machine": "前往場景日誌", "manual": null, "status": "translated"}
+{"id": "cebec1ed2a43b928", "machine": "情境日誌", "manual": "劇情日誌", "status": "reviewed"}
+{"id": "fa0b1504c9471e39", "machine": "前往場景日誌", "manual": "前往劇情日誌", "status": "reviewed"}
 {"id": "1aa2f31ee7ccbdf2", "machine": "分類帳", "manual": null, "status": "translated"}
 {"id": "788329f226c6abcf", "machine": "稅率：", "manual": null, "status": "translated"}
 {"id": "df031ac443b06cb5", "machine": "%ld%% u城市休息", "manual": null, "status": "translated"}
@@ -8717,7 +8717,7 @@
 {"id": "efc008907d95d1af", "machine": "河川物件", "manual": null, "status": "translated"}
 {"id": "2da600bf94048431", "machine": "版本", "manual": null, "status": "translated"}
 {"id": "528fb1c4e5fb8b78", "machine": "新遊戲", "manual": null, "status": "translated"}
-{"id": "2dd4a83d012acd71", "machine": "應用場景", "manual": null, "status": "translated"}
+{"id": "2dd4a83d012acd71", "machine": "應用場景", "manual": "劇情模式", "status": "reviewed"}
 {"id": "04d2fd852a2b48a9", "machine": "即將推出", "manual": null, "status": "translated"}
 {"id": "2c924e3088204ee7", "machine": "筆記", "manual": null, "status": "translated"}
 {"id": "0723d8955be4c073", "machine": "創意工坊工具可用於建立新地圖、改進和法術效果。這些是 Stardock 用於建立許多遊戲功能的內部工具，並「按原樣」提供給想要嘗試它們的玩家和模組製作者。", "manual": null, "status": "translated"}
@@ -9084,7 +9084,7 @@
 {"id": "e1b79ca71e99842e", "machine": "當所有玩家都在同一支球隊時，您無法繼續", "manual": null, "status": "translated"}
 {"id": "949256bde4ca368c", "machine": "找不到這些定居點之間的道路！", "manual": null, "status": "translated"}
 {"id": "dac96318a40a252c", "machine": "要交易物品，您的冠軍需要位於一個方塊內，或與另一個冠軍位於同一方塊上", "manual": null, "status": "translated"}
-{"id": "1a2f87e45ca49c83", "machine": "在這種情況下你無法解散冠軍。", "manual": null, "status": "translated"}
+{"id": "1a2f87e45ca49c83", "machine": "在這種情況下你無法解散冠軍。", "manual": "此劇情中無法解散英雄。", "status": "reviewed"}
 {"id": "dddc930bd0174d2f", "machine": "你無法解散你的君主。", "manual": null, "status": "translated"}
 {"id": "5f3c380b5711cf10", "machine": "你不能解散任務 NPC。", "manual": null, "status": "translated"}
 {"id": "fe7b6d5e7bef54b2", "machine": "商隊被毀", "manual": null, "status": "translated"}
@@ -9149,12 +9149,12 @@
 {"id": "bc981983e7f547dc", "machine": "下一個", "manual": null, "status": "translated"}
 {"id": "b52b36b7269fbfc5", "machine": "後退", "manual": null, "status": "translated"}
 {"id": "160f06d4799c8502", "machine": "購買", "manual": null, "status": "translated"}
-{"id": "f83b6fe3aebf1374", "machine": "出口", "manual": null, "status": "translated"}
+{"id": "f83b6fe3aebf1374", "machine": "出口", "manual": "退出", "status": "reviewed"}
 {"id": "5d12bd53552cafc4", "machine": "玩", "manual": null, "status": "translated"}
 {"id": "59b035367211a938", "machine": "設計", "manual": null, "status": "translated"}
 {"id": "3b278ea9e74a0427", "machine": "火車", "manual": null, "status": "translated"}
 {"id": "d325fcd919384f39", "machine": "佇列", "manual": null, "status": "translated"}
-{"id": "8dd1b4d397d13d81", "machine": "新場景", "manual": null, "status": "translated"}
+{"id": "8dd1b4d397d13d81", "machine": "新場景", "manual": "新劇情", "status": "reviewed"}
 {"id": "a3d558838b816ef6", "machine": "辭職", "manual": null, "status": "translated"}
 {"id": "1a2285d8881f226e", "machine": "離開", "manual": null, "status": "translated"}
 {"id": "79424e785ea2fcce", "machine": "喪失", "manual": null, "status": "translated"}
@@ -9284,7 +9284,7 @@
 {"id": "6b5388c36f76fe90", "machine": "解除戰爭迷霧", "manual": null, "status": "translated"}
 {"id": "7848976477a99426", "machine": "彈出對話方塊", "manual": null, "status": "translated"}
 {"id": "b93bec3619eb075e", "machine": "解鎖科技", "manual": null, "status": "translated"}
-{"id": "53e6622584d64bb7", "machine": "開啟情境書", "manual": null, "status": "translated"}
+{"id": "53e6622584d64bb7", "machine": "開啟情境書", "manual": "開啟劇情書", "status": "reviewed"}
 {"id": "f7fe05d743c2daec", "machine": "播放過場動畫", "manual": null, "status": "translated"}
 {"id": "100092e926ca2474", "machine": "結束章節", "manual": null, "status": "translated"}
 {"id": "fb93dc59297a754f", "machine": "產卵單位", "manual": null, "status": "translated"}
@@ -9292,7 +9292,7 @@
 {"id": "a311637885825451", "machine": "玩家遊戲修改器", "manual": null, "status": "translated"}
 {"id": "3814e8dfaa851d6a", "machine": "單位遊戲修改器", "manual": null, "status": "translated"}
 {"id": "e2a3834fcaf711f1", "machine": "磁磚遊戲修改器", "manual": null, "status": "translated"}
-{"id": "fd0a7f40eb1a2667", "machine": "場景勝利", "manual": null, "status": "translated"}
+{"id": "fd0a7f40eb1a2667", "machine": "場景勝利", "manual": "劇情勝利", "status": "reviewed"}
 {"id": "495a6fe5e4e9befb", "machine": "新限制", "manual": null, "status": "translated"}
 {"id": "238ebcfe48e9c747", "machine": "禁用移動", "manual": null, "status": "translated"}
 {"id": "f8536929d22df323", "machine": "禁用 UI 元素", "manual": null, "status": "translated"}
@@ -9399,7 +9399,7 @@
 {"id": "5a220a6daa7999d4", "machine": "建立新地圖", "manual": null, "status": "translated"}
 {"id": "0ae768f7401debba", "machine": "載入地圖", "manual": null, "status": "translated"}
 {"id": "617aa83ffb104325", "machine": "地圖編輯器選項", "manual": null, "status": "translated"}
-{"id": "e26f36b20ba93763", "machine": "退出地圖編輯器", "manual": null, "status": "translated"}
+{"id": "e26f36b20ba93763", "machine": "退出地圖編輯器", "manual": "退出地圖編輯器", "status": "reviewed"}
 {"id": "33793d4588d53abd", "machine": "選擇遊標", "manual": null, "status": "translated"}
 {"id": "75ba40a3d3074527", "machine": "選擇棒", "manual": null, "status": "translated"}
 {"id": "7693d7bcb010f249", "machine": "標籤工具", "manual": null, "status": "translated"}
@@ -9616,8 +9616,8 @@
 {"id": "92830dc2618401a5", "machine": "更改布料地圖取代主要戰略檢視之前所需的縮放量。數字越高，布料貼圖被檢視的次數越多。", "manual": null, "status": "translated"}
 {"id": "7e6c838709c52b8f", "machine": "編輯器布料縮放級別", "manual": null, "status": "translated"}
 {"id": "fc7351b1737a52dd", "machine": "變更布料貼圖取代編輯器中的 3D 檢視之前所需的縮放量。數字越高，布料貼圖被檢視的次數越多。", "manual": null, "status": "translated"}
-{"id": "c0fdd1437b026b91", "machine": "編輯場景資料", "manual": null, "status": "translated"}
-{"id": "558c8e886d94c248", "machine": "在編輯器中顯示場景資料。", "manual": null, "status": "translated"}
+{"id": "c0fdd1437b026b91", "machine": "編輯場景資料", "manual": "編輯劇情資料", "status": "reviewed"}
+{"id": "558c8e886d94c248", "machine": "在編輯器中顯示場景資料。", "manual": "在編輯器中顯示劇情資料。", "status": "reviewed"}
 {"id": "d67e8630069820ce", "machine": "工具提示延遲", "manual": null, "status": "translated"}
 {"id": "46910912a74b7299", "machine": "更改懸停時顯示工具提示之前遊戲延遲的時間。", "manual": null, "status": "translated"}
 {"id": "92274615846aaf0e", "machine": "布料FOW亮度", "manual": null, "status": "translated"}
@@ -10898,7 +10898,7 @@
 {"id": "e902f65d2c7e9c16", "machine": "提供：", "manual": null, "status": "translated"}
 {"id": "62f637271f5e1a7d", "machine": "要求：", "manual": null, "status": "translated"}
 {"id": "bd933782b0734c9e", "machine": "開始新的冒險！", "manual": null, "status": "translated"}
-{"id": "079f07b52868463d", "machine": "繼續來自正在進行的場景的最新轉折。", "manual": null, "status": "translated"}
+{"id": "079f07b52868463d", "machine": "繼續來自正在進行的場景的最新轉折。", "manual": "從進行中的劇情最新回合繼續。", "status": "reviewed"}
 {"id": "4bab2d8fe13fa6ab", "machine": "更多的", "manual": null, "status": "translated"}
 {"id": "3e507910a91e7bf6", "machine": "%s %s 每 %s", "manual": null, "status": "translated"}
 {"id": "72409c52a36ba3eb", "machine": "配給不足", "manual": null, "status": "translated"}
@@ -10984,7 +10984,7 @@
 {"id": "05b68d4f0c94312c", "machine": "禁用節點附件", "manual": null, "status": "translated"}
 {"id": "e52c854d5631eec7", "machine": "示範", "manual": null, "status": "translated"}
 {"id": "f720157aa834b9bf", "machine": "僅完整版", "manual": null, "status": "translated"}
-{"id": "418d09fd53d95813", "machine": "場景僅在墮落女巫完整版中可用。", "manual": null, "status": "translated"}
+{"id": "418d09fd53d95813", "machine": "場景僅在墮落女巫完整版中可用。", "manual": "劇情模式僅在墮落女巫完整版中可用。", "status": "reviewed"}
 {"id": "831f267807399745", "machine": "多人遊戲僅在完整版元素：魔法之戰中可用。", "manual": null, "status": "translated"}
 {"id": "23429a6131937cb3", "machine": "這些編輯器僅在墮落女巫的完整版本中可用。", "manual": null, "status": "translated"}
 {"id": "88c349c932cc9018", "machine": "完整版提供小型、中型、大型和大型地圖。", "manual": null, "status": "translated"}
@@ -11091,7 +11091,7 @@
 {"id": "5e92f5f19e85afa9", "machine": "下一頁", "manual": null, "status": "translated"}
 {"id": "3fc0fa120dd32bc2", "machine": "購買完整遊戲來客製化您的體驗。", "manual": null, "status": "translated"}
 {"id": "e66d1f4fbe66c5a4", "machine": "購買完整遊戲來改變你的對手。", "manual": null, "status": "translated"}
-{"id": "e849abd6ca3f862a", "machine": "購買完整遊戲來玩場景", "manual": null, "status": "translated"}
+{"id": "e849abd6ca3f862a", "machine": "購買完整遊戲來玩場景", "manual": "購買完整遊戲以遊玩劇情模式", "status": "reviewed"}
 {"id": "eb950c5a216c6bfc", "machine": "Relias是傳奇英雄試玩版中唯一可玩的君主", "manual": null, "status": "translated"}
 {"id": "e086c10ec99b276a", "machine": "此遊戲儲存檔案來自完整版傳奇英雄，與試玩版不相容。", "manual": null, "status": "translated"}
 {"id": "a9159f55b0c89063", "machine": "排序方式：", "manual": null, "status": "translated"}

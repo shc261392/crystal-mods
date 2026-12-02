@@ -114,18 +114,22 @@ def xml_unescape(text: str) -> str:
     return html.unescape(text)
 
 
-def set_xml_encoding(text: str) -> str:
-    """Force the declaration to UTF-8; add one if the file has none."""
-    if _XML_ENC_RE.search(text.encode("utf-8", errors="ignore")[:400]):
+_XML_ENC_STR_RE = re.compile(r'(<\?xml[^>]*encoding\s*=\s*["\'])[^"\']*(["\'])', re.I)
+
+
+def set_xml_encoding(text: str, encoding: str = "utf-8") -> str:
+    """Set the declaration to ``encoding``; add one if the file has none."""
+    text = text.lstrip("\ufeff")
+    if _XML_ENC_STR_RE.search(text[:400]):
+        return _XML_ENC_STR_RE.sub(rf"\g<1>{encoding}\g<2>", text, count=1)
+    if text.lstrip().startswith("<?xml"):
         return re.sub(
-            r'(<\?xml[^>]*encoding\s*=\s*")[^"]*(")',
-            r"\1utf-8\2",
+            r"(<\?xml\b[^>]*?)(\?>)",
+            rf'\1 encoding="{encoding}"\2',
             text,
             count=1,
             flags=re.I,
         )
-    if text.lstrip().startswith("<?xml"):
-        return re.sub(r"(<\?xml\b[^>]*?)(\?>)", r'\1 encoding="utf-8"\2', text, count=1, flags=re.I)
     return text
 
 
