@@ -3,10 +3,11 @@
 Build pipeline for a zh-TW replacement patch of **Fallen Enchantress: Legendary
 Heroes** (Steam App ID `228260`, build `9573013` at extraction time).
 
-> **Status: machine-translated draft, not human-reviewed and not yet tested
-> in-game.** The pipeline, fonts and packaging are complete; the checklists in
-> [`../docs/vortex-extension.md`](../docs/vortex-extension.md) are the release
-> gate.
+> **Status: machine-translated draft, not human-reviewed.** In-game verified
+> 2026-12-03: main menu, 劇情模式 selection and the new-game screen render
+> correctly after the CP950 fixes. Full gameplay screens (tooltips, quests,
+> combat log) and font metrics still need the checklist in
+> [`../docs/vortex-extension.md`](../docs/vortex-extension.md).
 
 ## What it produces
 
@@ -111,8 +112,9 @@ uv run tl export translation --out /tmp/zh-TW.json --format json
 - `make build` uses `STR_ENCODING=cp950` and `XML_ENCODING=cp950` by default.
   For a different ANSI code page (e.g. zh-CN 936) pass `STR_ENCODING=936
   XML_ENCODING=936`; the canonical zh-TW release uses the defaults.
-- The XML CP950 path is under in-game verification (scenario/new-game screens);
-  `make build XML_ENCODING=utf-8` restores the previous UTF-8 XML build.
+- The XML CP950 path is in-game verified on the main menu, 劇情模式 selection
+  and new-game screen (2026-12-03). `make build XML_ENCODING=utf-8` restores the
+  previous UTF-8 XML build if a future engine build requires it.
 - The build prefers Vortex's `<file>.vortex_backup` sources when present, so it
   can rebuild while the previous patch is still deployed. A plain vanilla
   install works without backups.

@@ -250,7 +250,8 @@ the UI then converts narrow text through the C locale:
 passes the locale code page to `MultiByteToWideChar`. The target Windows reports
 ACP `950` / locale `0404` (zh-TW). The CP950 `.str` fixed the main menu
 (2026-12-03); the scenario/new-game XML screens were still garbled with UTF-8
-XML, so v0.1.2 writes XML as CP950 as well. The exe's separate UTF-8 helper
+XML, so v0.1.2 writes XML as CP950 as well. That build is confirmed in-game for
+the main menu, 劇情模式 selection and the new-game screen. The exe's separate UTF-8 helper
 (`MultiByteToWideChar(CP_UTF8, …)`, code page `0xFDE9`) covers other data, not
 this UI text path.
 
