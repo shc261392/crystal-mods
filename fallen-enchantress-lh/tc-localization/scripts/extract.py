@@ -21,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fe_common import (
+    FALLBACK_TAGS,
     decode_str,
     decode_xml,
     iter_xml_matches,
@@ -51,6 +52,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=Path("translation/source.jsonl"))
     ap.add_argument("--layout", type=Path, default=Path("layout.json"))
     ap.add_argument("--data-subdir", default="data/English")
+    ap.add_argument("--no-backup", action="store_true", help="Ignore .vortex_backup sources")
     args = ap.parse_args()
 
     game_dir = args.game_dir.resolve()
@@ -60,6 +62,13 @@ def main() -> int:
     str_path = data_dir / "elemental.str"
     if not str_path.is_file():
         ap.error(f"missing {str_path}")
+
+    def source_path(path: Path) -> Path:
+        """Prefer the vanilla Vortex backup when the mod is deployed."""
+        if args.no_backup:
+            return path
+        backup = path.with_name(path.name + ".vortex_backup")
+        return backup if backup.is_file() else path
 
     units: dict[str, str] = {}
     layout: dict = {
@@ -76,15 +85,20 @@ def main() -> int:
     occurrences = 0
     for path in xml_files:
         rel = path.relative_to(data_dir).as_posix()
-        raw = path.read_bytes()
+        raw = source_path(path).read_bytes()
         text, encoding = decode_xml(raw)
-        tags = translate_tags(text)
+        tags = sorted(set(translate_tags(text)) | FALLBACK_TAGS)
         if not tags:
             continue
         items = []
         for match in iter_xml_matches(text, tags):
             value = xml_unescape(match.inner).strip()
             if not value:
+                continue
+            # Fallback fields are leaf text; a value containing markup means the
+            # tag wraps a structure (e.g. old FlavorText/Objective) and must not
+            # be translated as a single string.
+            if match.tag in FALLBACK_TAGS and ("<" in value or ">" in value):
                 continue
             uid = unit_id(value)
             units.setdefault(uid, value)
@@ -97,7 +111,7 @@ def main() -> int:
                 "items": items,
             }
 
-    str_raw = str_path.read_bytes()
+    str_raw = source_path(str_path).read_bytes()
     str_text = decode_str(str_raw)
     str_items = []
     for entry in scan_str(str_text):

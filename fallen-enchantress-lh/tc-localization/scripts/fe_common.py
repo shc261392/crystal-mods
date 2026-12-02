@@ -24,6 +24,34 @@ from pathlib import Path
 # (CoreLayeredMusic.xml -> FileName).
 EXCLUDED_TAGS = {"FileName"}
 
+# Display-text fields that some vanilla files do not list in <Translate>.
+# CoreUnits.xml, for example, has no <Translate> block at all, so its unit
+# names, backstories and lorebook intro were previously skipped. Keep this list
+# to text-bearing leaf elements; never add identifiers such as Name/InternalName.
+FALLBACK_TAGS = {
+    "DisplayName",
+    "DisplayNameShort",
+    "UnitDisplayName",
+    "ShortName",
+    "Description",
+    "ShortDescription",
+    "LongDescription",
+    "Backstory",
+    "LorebookIntroText",
+    "NPCRecruitmentText",
+    "Quote",
+    "Provides",
+    "Title",
+    "Tooltip",
+    "QuestText",
+    "Text",
+    "SuccessText",
+    "FailureText",
+    "Message",
+    "Prompt",
+    "TerrainName",
+}
+
 _XML_ENC_RE = re.compile(rb"""<\?xml[^>]*encoding\s*=\s*["']([^"']+)["']""", re.I)
 _COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 _TRANSLATE_RE = re.compile(r"<Translate>(.*?)</Translate>", re.S)

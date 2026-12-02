@@ -6,3 +6,4 @@ __pycache__/
 translation/qa-report.json
 translation/failures.jsonl
 !assets/fonts/*.ttf
+review/

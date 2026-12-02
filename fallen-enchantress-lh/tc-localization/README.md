@@ -14,8 +14,9 @@ Heroes** (Steam App ID `228260`, build `9573013` at extraction time).
 A Vortex-installable zip (also usable as a manual overlay) containing:
 
 ```
-data/English/**.xml          translated XML, re-written as UTF-8
-data/English/elemental.str   translated string table, UTF-8 + CRLF
+data/English/**.xml          translated XML, CP950
+data/English/elemental.str   translated string table, CP950 + CRLF
+SDNXL/**.xml                 translated UI overlays (menus, dialogs), CP950
 Fonts/NotoSansTC-*.ttf       OFL Noto Sans TC subsets
 Fonts/Register.ini           registers the two CJK faces
 Fonts/NotoSansTC-OFL.txt     font licence
@@ -31,14 +32,16 @@ deployment and keeps `.vortex_backup` copies of replaced files.
 | --- | ---: |
 | XML files scanned | 1,866 |
 | XML files with translatable elements | 1,814 |
-| Unique strings (XML + `elemental.str`, deduplicated) | 11,114 |
-| Occurrences | 15,712 |
-| Source characters | 433,195 |
+| Unique strings (XML + `.str` + SDNXL UI, deduplicated) | 14,489 |
+| Occurrences | 22,185 |
+| Source characters | 802,407 |
 
-`<Translate>` lists mark localisable elements. `FileName` is deliberately
-excluded: in `CoreLayeredMusic.xml` it names music assets, so translating it
-would break playback. Three vanilla XML files have mismatched tags; the
-extractor is regex-based and handles them.
+`<Translate>` lists mark localisable elements. Because 41 vanilla files have no
+`<Translate>` block (notably `CoreUnits.xml`), a curated display-field fallback
+also covers `DisplayName`, `UnitDisplayName`, `Description`, `Backstory`,
+`LorebookIntroText`, `Provides`, `Text`, `Title`, `Quote` and similar leaf
+fields. `FileName` is deliberately excluded (music asset names). Three vanilla
+XML files have mismatched tags; the extractor is regex-based and handles them.
 
 ## Requirements
 
@@ -65,7 +68,14 @@ make fontenv
 make fonts FONT_PYTHON=.venv-font/bin/python
 ```
 
-Output: `dist/fallen-enchantress-lh-tc-v0.1.2.zip`.
+Output: `dist/fallen-enchantress-lh-tc-v0.1.3.zip`.
+
+```bash
+# Export proofreading tables
+make review
+#   review/glossary-review.tsv  names/titles/UI terms (~900 rows)
+#   review/review-all.tsv       every source/target pair (14,489 rows)
+```
 
 `make build` is the single canonical command for a release; it is deterministic
 (sorted zip entries, fixed 1980 timestamps).
@@ -145,7 +155,12 @@ a translation containing characters outside that set.
 ## Known limitations
 
 - Machine translation without human review. Names are transliterated
-  inconsistently in places; the glossary covers only high-frequency terms.
+  inconsistently in places; `make review` exports the name/term table and the
+  full source/target list for proofreading.
+- A few labels are **hardcoded in `LegendaryHeroes.exe`** and cannot be
+  translated by data files: `Race`, `Traits`, and possibly other built-in
+  labels. Removing them requires binary patching, which is out of scope here.
+- Logo/title art (e.g. `FALLEN ENCHANTRESS`) is an image, not text.
 - Editor/scripting strings (`if … then … end`) are translated literally.
 - Font metrics were not tuned in-game; `VOffset`/`SizePadding` may need
   adjustment after visual testing.

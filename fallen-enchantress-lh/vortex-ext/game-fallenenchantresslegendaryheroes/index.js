@@ -43,7 +43,7 @@ const USERMOD_TYPE = 'fe-lh-usermod';
 const USERMOD_SUBPATH = path.join('My Games', 'LegendaryHeroes', 'Mods');
 
 /** Game-root directories that identify a translation / font patch. */
-const ROOT_DIRS = ['data', 'fonts'];
+const ROOT_DIRS = ['data', 'fonts', 'sdnxl'];
 
 /** Game-root files that identify a translation / font patch. */
 const ROOT_FILES = ['fontswap.ini', 'elemental.str'];

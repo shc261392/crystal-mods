@@ -21,6 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fe_common import (
+    FALLBACK_TAGS,
     decode_str,
     decode_xml,
     iter_xml_matches,
@@ -99,9 +100,16 @@ def main() -> int:
     for rel, meta in sorted(layout["files"].items()):
         raw = source_bytes(rel, meta["sha256"])
         text, _ = decode_xml(raw)
-        tags = translate_tags(text)
+        tags = sorted(set(translate_tags(text)) | FALLBACK_TAGS)
         all_matches = iter_xml_matches(text, tags)
-        matches = [m for m in all_matches if xml_unescape(m.inner).strip()]
+
+        def usable(match) -> bool:
+            value = xml_unescape(match.inner).strip()
+            if not value:
+                return False
+            return not (match.tag in FALLBACK_TAGS and ("<" in value or ">" in value))
+
+        matches = [m for m in all_matches if usable(m)]
         if len(matches) != len(meta["items"]):
             ap.error(f"layout mismatch for {rel}: {len(matches)} != {len(meta['items'])}")
 

@@ -11,9 +11,10 @@ GAME_DIR ?= /mnt/d/SteamLibrary/steamapps/common/FE Legendary Heroes
 PYTHON ?= python3
 TRANSLATE_PYTHON ?= $(PYTHON)
 FONT_PYTHON ?= .venv-font/bin/python
-VERSION ?= 0.1.2
+VERSION ?= 0.1.3
 STR_ENCODING ?= cp950
 XML_ENCODING ?= cp950
+RAISE_BUTTONS ?= 0
 DIST := dist
 PAYLOAD := payload
 PKG := fallen-enchantress-lh-tc-v$(VERSION).zip
@@ -40,6 +41,14 @@ translate: ## Machine-translate pending units (resumable, checkpointed, OpenCC-c
 .PHONY: qa
 qa: ## Check the translation state for broken placeholders/tags
 	$(TRANSLATE_PYTHON) ../../tools/python/translation-tool/scripts/qa.py translation
+
+.PHONY: review
+review: ## Export glossary/review TSVs to review/
+	$(PYTHON) scripts/export_review.py --project . --layout layout.json --out review
+
+.PHONY: ui
+ui: apply ## Translate SDNXL UI XML strings into payload/
+	$(PYTHON) scripts/apply_ui.py --game-dir "$(GAME_DIR)" --raise-buttons $(RAISE_BUTTONS)
 
 .PHONY: clean-payload
 clean-payload:
@@ -73,7 +82,7 @@ package: ## Build the deterministic mod zip
 	$(PYTHON) ../../tools/python/tc-package/package_zip.py --payload $(PAYLOAD) --out $(DIST)/$(PKG)
 
 .PHONY: build
-build: qa apply assets package ## Canonical build: QA + apply + fonts + zip
+build: qa apply assets ui package ## Canonical build: QA + apply + fonts + UI + zip
 
 .PHONY: clean
 clean: ## Remove generated payload and dist
