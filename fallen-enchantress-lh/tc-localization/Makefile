@@ -11,7 +11,8 @@ GAME_DIR ?= /mnt/d/SteamLibrary/steamapps/common/FE Legendary Heroes
 PYTHON ?= python3
 TRANSLATE_PYTHON ?= $(PYTHON)
 FONT_PYTHON ?= .venv-font/bin/python
-VERSION ?= 0.1.0
+VERSION ?= 0.1.1
+STR_ENCODING ?= cp950
 DIST := dist
 PAYLOAD := payload
 PKG := fallen-enchantress-lh-tc-v$(VERSION).zip
@@ -45,7 +46,7 @@ clean-payload:
 
 .PHONY: apply
 apply: clean-payload ## Write translated XML/STR files into payload/
-	$(PYTHON) scripts/apply.py --game-dir "$(GAME_DIR)"
+	$(PYTHON) scripts/apply.py --game-dir "$(GAME_DIR)" --str-encoding "$(STR_ENCODING)"
 
 .PHONY: assets
 assets: ## Copy fonts + write Register.ini/FontSwap.ini into payload/

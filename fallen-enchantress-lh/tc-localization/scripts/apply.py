@@ -56,7 +56,30 @@ def main() -> int:
     ap.add_argument("--state", type=Path, default=Path("translation/state.jsonl"))
     ap.add_argument("--out", type=Path, default=Path("payload"))
     ap.add_argument("--require-final", action="store_true")
+    ap.add_argument(
+        "--str-encoding",
+        default="cp950",
+        help="Encoding for elemental.str (the game uses the system ANSI code page; 950 on zh-TW)",
+    )
+    ap.add_argument("--no-backup", action="store_true", help="Ignore .vortex_backup sources")
     args = ap.parse_args()
+
+    def source_bytes(rel: str, expected: str) -> bytes:
+        """Read the vanilla source, preferring Vortex's .vortex_backup copy.
+
+        Building while the mod is deployed would otherwise read the deployed
+        (already translated) file and fail the hash check.
+        """
+        base = data_dir / rel
+        candidates = [] if args.no_backup else [base.with_name(base.name + ".vortex_backup")]
+        candidates.append(base)
+        for candidate in candidates:
+            if candidate.is_file():
+                raw = candidate.read_bytes()
+                if sha256_bytes(raw) == expected:
+                    return raw
+        ap.error(f"source changed since extraction: {rel} (purge the mod or restore the backup)")
+        raise AssertionError("unreachable")
 
     game_dir = args.game_dir.resolve()
     layout = json.loads(args.layout.read_text("utf-8"))
@@ -69,10 +92,7 @@ def main() -> int:
     changed_units = 0
 
     for rel, meta in sorted(layout["files"].items()):
-        src = data_dir / rel
-        raw = src.read_bytes()
-        if sha256_bytes(raw) != meta["sha256"]:
-            ap.error(f"source changed since extraction: {rel} (re-run extract.py)")
+        raw = source_bytes(rel, meta["sha256"])
         text, _ = decode_xml(raw)
         tags = translate_tags(text)
         all_matches = iter_xml_matches(text, tags)
@@ -108,14 +128,11 @@ def main() -> int:
             files_written += 1
 
     str_meta = layout["str"]["elemental.str"]
-    str_src = data_dir / "elemental.str"
-    str_raw = str_src.read_bytes()
-    if sha256_bytes(str_raw) != str_meta["sha256"]:
-        ap.error("elemental.str changed since extraction (re-run extract.py)")
+    str_raw = source_bytes("elemental.str", str_meta["sha256"])
     str_text = decode_str(str_raw)
     entries = scan_str(str_text)
     by_slot = {(i["section"], i["key"], i["occurrence"]): i["unit"] for i in str_meta["items"]}
-    lines = str_text.split("\r\n")
+    lines = str_text.splitlines()
     str_changed = 0
     for entry in entries:
         uid = by_slot.get((entry.section, entry.key, entry.occurrence))
@@ -136,7 +153,12 @@ def main() -> int:
     if str_changed:
         dest = args.out / layout["data_subdir"] / "elemental.str"
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes("\r\n".join(lines).encode("utf-8"))
+        try:
+            data = "\r\n".join(lines).encode(args.str_encoding)
+        except UnicodeEncodeError as exc:
+            ap.error(f"cannot encode elemental.str as {args.str_encoding}: {exc}")
+            raise AssertionError("unreachable") from exc
+        dest.write_bytes(data)
         files_written += 1
 
     print(f"State entries usable : {len(state)}")

@@ -64,7 +64,7 @@ make fontenv
 make fonts FONT_PYTHON=.venv-font/bin/python
 ```
 
-Output: `dist/fallen-enchantress-lh-tc-v0.1.0.zip`.
+Output: `dist/fallen-enchantress-lh-tc-v0.1.1.zip`.
 
 `make build` is the single canonical command for a release; it is deterministic
 (sorted zip entries, fixed 1980 timestamps).
@@ -98,13 +98,20 @@ uv run tl export translation --out /tmp/zh-TW.json --format json
 ## Encoding
 
 - The shipped XML is ISO-8859-1 (1,851 files) or UTF-8 (15 files). Translated
-  files are written as UTF-8 and their declaration is changed accordingly.
-- `elemental.str` is CP1252 with CRLF. It is written as UTF-8 with CRLF.
-- Binary evidence: the executable's string-conversion helper calls
-  `MultiByteToWideChar(CP_UTF8, …)` (code page `0xFDE9`) and
-  `WideCharToMultiByte`, and `SDNXLFonts.dll` contains `UTF-8`/`UTF-16LE`
-  strings. This supports UTF-8 as the engine's text encoding. In-game rendering
-  is still part of the test checklist.
+  files are written as UTF-8 and their declaration is changed accordingly; the
+  XML parser honours the declaration.
+- `elemental.str` is **CP950 (Big5)** with CRLF, not UTF-8. In-game testing on
+  2026-12-03 showed the UTF-8 `.str` rendered as garbled CJK/`?` boxes. The game
+  converts narrow strings with the system ANSI code page: it imports
+  `___lc_codepage_func` and the string-conversion facet passes the locale code
+  page to `MultiByteToWideChar`. On the target Windows install the registry
+  reports ACP `950` and locale `0404` (zh-TW), so the file is written as CP950.
+- `make build` uses `STR_ENCODING=cp950` by default. For a different ANSI code
+  page (e.g. zh-CN 936) pass `STR_ENCODING=936`; the canonical zh-TW release
+  uses the default.
+- The build prefers Vortex's `<file>.vortex_backup` sources when present, so it
+  can rebuild while the previous patch is still deployed. A plain vanilla
+  install works without backups.
 
 ## Fonts
 

@@ -82,7 +82,12 @@ An INI-like table with aliases:
 
 - Keys are bracketed and must never be translated; only the value after `]`.
 - Placeholders `%s`, `%d`, `%i` appear in values and must be preserved.
-- CRLF line endings, no BOM, Latin-1 file encoding.
+- CRLF line endings, no BOM, Latin-1 in the vanilla file.
+- **Runtime encoding is the system ANSI code page, not UTF-8.** The exe imports
+  `___lc_codepage_func` and its narrow-string conversion facet passes the locale
+  code page to `MultiByteToWideChar`. On the target zh-TW Windows (ACP `950`),
+  the translated `.str` must be **CP950 (Big5)**. A UTF-8 `.str` was observed
+  in-game as garbled CJK/`?` boxes on 2026-12-03.
 - String tables are looked up by alias + key, so adding/removing keys is risky;
   the safe edit is value-only.
 
@@ -231,15 +236,21 @@ The pipeline lives in [`../tc-localization/`](../tc-localization/README.md):
 2. `bulk_translate.py` translates with a glossary, protecting `%s`/`%d`,
    `{0}`, `<tags>` and newlines; `to_traditional.py` applies OpenCC `s2twp`.
 3. `scripts/apply.py` verifies each source hash, replaces only the matched text
-   spans, rewrites translated XML/STR as UTF-8, and checks the tag sequence and
-   placeholder tokens afterwards.
+   spans, rewrites XML as UTF-8 and `elemental.str` as CP950 (the system ACP),
+   and checks the tag sequence and placeholder tokens afterwards. It prefers
+   Vortex's `.vortex_backup` files when present, so it can rebuild while a
+   previous patch is deployed.
 4. `scripts/build_font_assets.py` writes the Noto Sans TC subsets,
    `Fonts/Register.ini` and `FontSwap.ini`.
 5. `make build` produces a deterministic Vortex zip that mirrors the game root.
 
-The binary evidence for UTF-8 is in `LegendaryHeroes.exe`: its string conversion
-helper calls `MultiByteToWideChar` with code page `0xFDE9` (65001/UTF-8), and
-`SDNXLFonts.dll` contains `UTF-8`/`UTF-16LE` strings.
+There are two text paths. XML is parsed with its declared encoding (UTF-8
+works; the game ships 15 UTF-8 XML files). `elemental.str` is converted through
+the C locale: `LegendaryHeroes.exe` imports `___lc_codepage_func`, and the
+narrow→wide facet passes the locale code page to `MultiByteToWideChar`. The
+target Windows reports ACP `950` / locale `0404` (zh-TW), so `.str` is written as
+CP950. The exe's separate UTF-8 helper (`MultiByteToWideChar(CP_UTF8, …)`, code
+page `0xFDE9`) covers the XML side, not the `.str` table.
 
 In-game checks from the original plan remain the release gate: new game,
 existing save, all UI screens, tooltips, combat log, quest text, and a

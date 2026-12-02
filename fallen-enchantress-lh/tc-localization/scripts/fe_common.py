@@ -140,8 +140,8 @@ def decode_str(data: bytes) -> str:
 
 
 def split_str_lines(text: str) -> list[str]:
-    """Split on CRLF (the shipped format) and return lines without terminators."""
-    return text.split("\r\n")
+    """Split on any line ending and return lines without terminators."""
+    return text.splitlines()
 
 
 @dataclass

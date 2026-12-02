@@ -2954,7 +2954,7 @@
 {"id": "cf8c164cb661d85a", "machine": "板甲頭盔", "manual": null, "status": "translated"}
 {"id": "4310e3b2486a237e", "machine": "多年來，最好的頭盔的秘密被認為已經失傳。現在它們已被挖掘出來，帶來了保護和效率的奇蹟。", "manual": null, "status": "translated"}
 {"id": "ff244c8986b883f6", "machine": "勇士頭盔", "manual": null, "status": "translated"}
-{"id": "a1fcb73b63ac119e", "machine": "令人驚訝的是，盔甲工匠大師能夠用相同的材​​料獲得比學徒更高的效能。這款頭盔證明瞭這一事實。", "manual": null, "status": "translated"}
+{"id": "a1fcb73b63ac119e", "machine": "令人驚訝的是，盔甲工匠大師能夠用相同的材​​料獲得比學徒更高的效能。這款頭盔證明瞭這一事實。", "manual": "令人驚訝的是，盔甲工匠大師能夠用相同的材料獲得比學徒更高的效能。這款頭盔證明瞭這一事實。", "status": "reviewed"}
 {"id": "5aee3343bdbc15e8", "machine": "象牙頭盔", "manual": null, "status": "translated"}
 {"id": "6aaf3fbf19570c68", "machine": "這頂板甲頭盔上塗有魔法像牙。雖然它不能提供針對標準打擊的額外保護，但它確實讓佩戴者感到幸運。事實證明，在保護您的頭部時，運氣是一種寶貴的商品。", "manual": null, "status": "translated"}
 {"id": "a55e4dec7bb1e73d", "machine": "光板頭盔", "manual": null, "status": "translated"}
@@ -3606,7 +3606,7 @@
 {"id": "91c709051a9d5a94", "machine": "眼前的山坡上佈滿了一系列看似無窮無盡的洞穴──數量太多，不可能是自然形成的。您很快就會意識到自己在哪裡：Namtur。在此之前，酷刑之王阿茲辛布薩王子聲稱這座山是他傳說中的深坑的所在地。數百個，深入地下。他在每一個裡面都放置了一件巨大的寶藏——或者一個殘酷的陷阱——一堆黃金或一個野蠻的惡魔，一個珍貴的珠寶或一個可怕的野獸。阿茲-辛布薩和他的客人會很高興派他們的僕人出去探索這些致命的洞穴。你想知道這些寶藏中的任何一個——或者那些生物中的任何一個——是否在大災變中倖存下來。當然，只有一種方法可以找到答案。", "manual": null, "status": "translated"}
 {"id": "22c146c420ecec49", "machine": "北方廢物", "manual": null, "status": "translated"}
 {"id": "d0787c7487040504", "machine": "在你面前，從地平線延伸到地平線，是一片從未見過的荒涼景象──冰雪冰凍的世界；看不見一片草葉，看不到一粒泥土。統治這裡的是元素維特拉勳爵；世界盡頭的守護者。這是一個充滿絕望和無盡痛苦的地方。但如果你能找到維特拉……如果你能打敗他和他統治的力量，你也許就能再次為這片土地恢復生命和希望。", "manual": null, "status": "translated"}
-{"id": "1018c313e582eb48", "machine": "動蕩的生活讓[SovereignName]變得更加尖銳。年輕的[GenderBoyGirl]在[GenderHisHer]氏族簡陋的營地被流浪的盜賊縱火時成為孤兒，很快就學會了生存的嚴格規則。在一位充滿愛心的學者的注視下找到了新家，[SovereignName] 將 [GenderHisHer] 的注意力投入到 [GenderHimHer] 周圍的書籍中。傳奇戰鬥的故事讓[GenderHisHer]的思緒在英雄主義的夢想和刀劍的殘酷現實之間奔騰。復仇折磨著[GenderHisHer]的沉睡，並慢慢地將[GenderHisHer]的青春精神侵蝕成堅硬的、準備戰​​鬥的東西。[SovereignName] 現在致力於保護那些有需要的人並恢復陷入黑暗的世界的平衡。", "manual": null, "status": "translated"}
+{"id": "1018c313e582eb48", "machine": "動蕩的生活讓[SovereignName]變得更加尖銳。年輕的[GenderBoyGirl]在[GenderHisHer]氏族簡陋的營地被流浪的盜賊縱火時成為孤兒，很快就學會了生存的嚴格規則。在一位充滿愛心的學者的注視下找到了新家，[SovereignName] 將 [GenderHisHer] 的注意力投入到 [GenderHimHer] 周圍的書籍中。傳奇戰鬥的故事讓[GenderHisHer]的思緒在英雄主義的夢想和刀劍的殘酷現實之間奔騰。復仇折磨著[GenderHisHer]的沉睡，並慢慢地將[GenderHisHer]的青春精神侵蝕成堅硬的、準備戰​​鬥的東西。[SovereignName] 現在致力於保護那些有需要的人並恢復陷入黑暗的世界的平衡。", "manual": "動蕩的生活讓[SovereignName]變得更加尖銳。年輕的[GenderBoyGirl]在[GenderHisHer]氏族簡陋的營地被流浪的盜賊縱火時成為孤兒，很快就學會了生存的嚴格規則。在一位充滿愛心的學者的注視下找到了新家，[SovereignName] 將 [GenderHisHer] 的注意力投入到 [GenderHimHer] 周圍的書籍中。傳奇戰鬥的故事讓[GenderHisHer]的思緒在英雄主義的夢想和刀劍的殘酷現實之間奔騰。復仇折磨著[GenderHisHer]的沉睡，並慢慢地將[GenderHisHer]的青春精神侵蝕成堅硬的、準備戰鬥的東西。[SovereignName] 現在致力於保護那些有需要的人並恢復陷入黑暗的世界的平衡。", "status": "reviewed"}
 {"id": "86fa2a991f18c6c3", "machine": "[SovereignName]很小的時候就知道[GenderHeShe]在[GenderHimHer]中有一種不尋常的偉大。那些為[SovereignName]帶來悲傷的朋友們會遭遇最不幸的命運，而[SovereignName]俯瞰著一個輝煌王國的夢想似乎比[GenderHisHer]村莊的生活更加真實。現在，[SovereignName] 已經成長，並且正在尋找這些夢想是否屬實。", "manual": null, "status": "translated"}
 {"id": "7c6fcdbd59decf76", "machine": "[SovereignName] 在整個 [GenderHeShe] 稱之為家的小地區廣為人知並受到喜愛。[主權名稱]在荒原上星羅棋佈的旅館和村莊之間旅行，花費很少，只需要聽一段奇妙的冒險故事就可以吃晚飯和睡覺。在這些流浪人民的恩惠下，充滿希望的領袖希望編織一個關於力量和威嚴的新故事，與[GenderHimHer]一起開闢[GenderHisHer]新國家的道路。", "manual": null, "status": "translated"}
 {"id": "a719a4f59be8059f", "machine": "[SovereignName] 的領導地位上升得迅速、暴力且絕對。[SovereignName] 來自北部沙丘地區的一個可憐的徒步旅行者營地，他看到他的妹妹和兄弟都被出賣，以換取族長的金錢利益。規則由刀片執行，[SovereignName] 確保 [GenderHisHer] 唯一的不服從行為以致命的精確度擊中目標。現在，在相信[GenderHisHer]話語的做好戰鬥準備的親屬的陪伴下，[SovereignName]著手建立一個正義和秩序的新王國。", "manual": null, "status": "translated"}
@@ -3814,7 +3814,7 @@
 {"id": "6bddd565d1884807", "machine": "一位黑暗術士在這裡建立了營地。", "manual": null, "status": "translated"}
 {"id": "02f2b9b4b665c781", "machine": "一位黑暗術士在這裡建立了基地。", "manual": null, "status": "translated"}
 {"id": "cad7914f41ea8c21", "machine": "一位黑暗戰士在這裡建立了營地。", "manual": null, "status": "translated"}
-{"id": "8c516716015adf73", "machine": "沒有動物在這片土地上捕食，也沒有鳥兒飛過這些土地。一座古老的塔樓矗立在這片寧靜的土地上，不知何故，它似​​乎處於四面八方的陰影之中。", "manual": null, "status": "translated"}
+{"id": "8c516716015adf73", "machine": "沒有動物在這片土地上捕食，也沒有鳥兒飛過這些土地。一座古老的塔樓矗立在這片寧靜的土地上，不知何故，它似​​乎處於四面八方的陰影之中。", "manual": "沒有動物在這片土地上捕食，也沒有鳥兒飛過這些土地。一座古老的塔樓矗立在這片寧靜的土地上，不知何故，它似乎處於四面八方的陰影之中。", "status": "reviewed"}
 {"id": "6a11968df035deeb", "machine": "魔法的惡臭從附近的洞穴中飄出……從裡面傳出一種會在你的噩夢中迴響的喉音。", "manual": null, "status": "translated"}
 {"id": "8bb7420ca3d0ab35", "machine": "這裡燒焦的廢墟建築的破碎柱子上一遍又一遍地刻著同樣的銘文，一個字：Annielum。這是一個充滿傳奇色彩的地方，人類火葬場德林誕生的地方。", "manual": null, "status": "translated"}
 {"id": "9174a4c3df2eec69", "machine": "裡面傳來動物的叫聲。", "manual": null, "status": "translated"}
@@ -3835,7 +3835,7 @@
 {"id": "51ddcb210402a639", "machine": "如果你離得夠近，能夠認出它的本質，那麼逃跑可能就為時已晚了。", "manual": null, "status": "translated"}
 {"id": "b52c4e9b5ef8dc13", "machine": "無數的墓碑守護著這片墓園裡死去已久的居民。空氣中瀰漫著巫術的惡臭……還有等待被發現的禁忌寶藏。", "manual": null, "status": "translated"}
 {"id": "480b5f1fd0e53752", "machine": "泥土裡有淺淺的溝渠，這是生物在這裡築巢的證據。", "manual": null, "status": "translated"}
-{"id": "2e5563fa07178588", "machine": "一群邪惡的蟎蟲密謀造成嚴重破壞。蟎蟲在混亂的環境中繁衍生息，並為文明回歸世界的那一天感到遺憾。", "manual": null, "status": "translated"}
+{"id": "2e5563fa07178588", "machine": "一群邪惡的蟎蟲密謀造成嚴重破壞。蟎蟲在混亂的環境中繁衍生息，並為文明回歸世界的那一天感到遺憾。", "manual": "一群邪惡的害蟲密謀造成嚴重破壞。害蟲在混亂的環境中繁衍生息，並為文明回歸世界的那一天感到遺憾。", "status": "reviewed"}
 {"id": "ed7af954f71b57f2", "machine": "幽暗的聲音在這個山洞裡迴盪。無法判斷它們是否是生活在納姆圖爾地下的某些古代文明的聲音，是迷失在其中的冒險家的遺骸，還是來自更黑暗世界的低語。", "manual": null, "status": "translated"}
 {"id": "35cc02bd140a97d9", "machine": "黑色黑曜石傀儡是同類中最稀有的，是在大災變前的最後幾天創造的…它等待著能夠掌握它的冠軍。", "manual": null, "status": "translated"}
 {"id": "61a9cc85151bf1a8", "machine": "一頭巨大的牛躺在地上，幾乎被撕成了兩半。附近的岩石上沾滿了血跡，手印的輪廓——一隻男人胸部大小的手。不遠處傳來咀嚼的聲音。", "manual": null, "status": "translated"}
@@ -5791,7 +5791,7 @@
 {"id": "765588ace77faf17", "machine": "馬格納爾的人民是前帝國最偉大計程車兵。幾千年前，柯根的魔法塑造了他們，充當他的私人保鏢並指揮他的軍隊，他們對他的忠誠是與生俱來的。然而，他們對權力的忠誠是後天習得的──能夠帶領他們走向榮耀的皇帝將得到他們的尊重和效忠。", "manual": null, "status": "translated"}
 {"id": "71979705be5b525b", "machine": "馬格納爾", "manual": null, "status": "translated"}
 {"id": "c1e6b309fa5984b8", "machine": "Resoln的帝國", "manual": null, "status": "translated"}
-{"id": "0cbd02c60fbf3643", "machine": "雷索爾恩的人民被一些人稱為「幽靈」……有些人則稱為「怪物」。他們既不是人類，也不是墮落者，而是黑暗巫術和魔法的生物，​​被賦予塞蕾莎力量的咒語所改造。他們被那個咒語束縛在她身上，這種束縛即使是最強大的魔法師也無法打破。", "manual": null, "status": "translated"}
+{"id": "0cbd02c60fbf3643", "machine": "雷索爾恩的人民被一些人稱為「幽靈」……有些人則稱為「怪物」。他們既不是人類，也不是墮落者，而是黑暗巫術和魔法的生物，​​被賦予塞蕾莎力量的咒語所改造。他們被那個咒語束縛在她身上，這種束縛即使是最強大的魔法師也無法打破。", "manual": "雷索爾恩的人民被一些人稱為「幽靈」……有些人則稱為「怪物」。他們既不是人類，也不是墮落者，而是黑暗巫術和魔法的生物，被賦予塞蕾莎力量的咒語所改造。他們被那個咒語束縛在她身上，這種束縛即使是最強大的魔法師也無法打破。", "status": "reviewed"}
 {"id": "cd58e032059e58c0", "machine": "雷索爾恩", "manual": null, "status": "translated"}
 {"id": "b89200810ff4d88e", "machine": "安珀的帝國", "manual": null, "status": "translated"}
 {"id": "8693f3dffa2344c0", "machine": "烏爾克森是所有墮落者部落中最早也是數量最多的。許多人相信，烏爾克森部落在上個千年的大遷徙——他們的北上之旅，他們的忠誠度從柯根轉向伊洛薩，安伯女士——是皇帝垮臺的最重要因素。", "manual": null, "status": "translated"}
@@ -7837,7 +7837,7 @@
 {"id": "f8c707655e66814d", "machine": "第一位自由騎士鐵心康納的日記中包含了一套對付荒野生物的特定技能和技巧。學習它們，你招募的怪物就會從 3 級開始，而不是 1 級。", "manual": null, "status": "translated"}
 {"id": "0ecc0d2e6c923747", "machine": "學習這項技能將使您能夠提高研究水平，並專注於使您的王國保持在國家前沿的研究。「科裡奧波利斯的戰略家們稱我為瘋子；然而他們卻花了一千條生命來維護他們的邊界，而僅僅一個小時的學習就讓我獲得了擊敗他們的知識。- 莫瑞甘皇帝", "manual": null, "status": "translated"}
 {"id": "57b2888479b9daeb", "machine": "皮革加工", "manual": null, "status": "translated"}
-{"id": "4773734ab8f04df9", "machine": "研究這些製作皮甲的技術。一支裝​​備精良的軍隊將在戰場上戰勝裝備不良的對手，即使在數量上遠遠落後的情況下也是如此。據說古代的尼默人用阿里布獸皮製作出堅如鋼鐵的盔甲。", "manual": null, "status": "translated"}
+{"id": "4773734ab8f04df9", "machine": "研究這些製作皮甲的技術。一支裝​​備精良的軍隊將在戰場上戰勝裝備不良的對手，即使在數量上遠遠落後的情況下也是如此。據說古代的尼默人用阿里布獸皮製作出堅如鋼鐵的盔甲。", "manual": "研究這些製作皮甲的技術。一支裝備精良的軍隊將在戰場上戰勝裝備不良的對手，即使在數量上遠遠落後的情況下也是如此。據說古代的尼默人用阿里布獸皮製作出堅如鋼鐵的盔甲。", "status": "reviewed"}
 {"id": "60e14e8bf2af7d1f", "machine": "識字能力", "manual": null, "status": "translated"}
 {"id": "74b8bf6c79596322", "machine": "這項突破將允許您交易技術並建立圖書館改進。知識和教育是啟蒙的第一步，但識字對於文明的傳播和生存至關重要。回想一下 Mergas Maz Adul 倒臺時 Nerazga 的命運。", "manual": null, "status": "translated"}
 {"id": "7a2c34cb789c0fca", "machine": "後勤", "manual": null, "status": "translated"}
@@ -10682,7 +10682,7 @@
 {"id": "e6bacb7115f036da", "machine": "目前沒有可用的伺服器。請稍等...", "manual": null, "status": "translated"}
 {"id": "31d37555303c052e", "machine": "目前有 %ld 位玩家正在等待比賽。請稍等...", "manual": null, "status": "translated"}
 {"id": "d4fe27789448e6ee", "machine": "您是目前唯一等待比賽的玩家。請稍等...", "manual": null, "status": "translated"}
-{"id": "3bbc58667d6a57bd", "machine": null, "manual": "正在嘗試連線至伺服器 %s，連線埠 %s。", "status": "reviewed"}
+{"id": "3bbc58667d6a57bd", "machine": null, "manual": "正在嘗試連線至伺服器 %s，連接埠 %s。", "status": "reviewed"}
 {"id": "5e7d61ed4a3e7f44", "machine": "比賽中的球員：", "manual": null, "status": "translated"}
 {"id": "4573e6b2277cc52f", "machine": "沒有收到伺服器的回應。請稍後重試。", "manual": null, "status": "translated"}
 {"id": "b1095e89d59486e1", "machine": "該伺服器不可用。請再試一次。", "manual": null, "status": "translated"}
@@ -11048,7 +11048,7 @@
 {"id": "1733158809498b12", "machine": "鑄造法術“靈感”", "manual": null, "status": "translated"}
 {"id": "8f535bec568e28ae", "machine": "雖然改進可以幫助您的城市專業化，但有幾種咒語也可以提供獎勵。\\n\\n點選“咒語書”按鈕，對您的城市施放咒語“靈感”，以神奇的方式幫助您的研究。", "manual": null, "status": "translated"}
 {"id": "90bb7f08b52d8711", "machine": "移動到東邊的裝備儲藏室，佔領它。", "manual": null, "status": "translated"}
-{"id": "dfa3c99df78eb603", "machine": "您的第一個顯著位​​置", "manual": null, "status": "translated"}
+{"id": "dfa3c99df78eb603", "machine": "您的第一個顯著位​​置", "manual": "您的第一個顯著位置", "status": "reviewed"}
 {"id": "691035abdf513a9a", "machine": "現在你的城市正在發展，你正在研究，是時候探索世界了。\\n\\n將你的君主移動到東部，據說那裡有一個“裝備寶藏”，裡面藏著丟失的寶藏。", "manual": null, "status": "translated"}
 {"id": "c16c3f29d1e78469", "machine": "選擇您的城市並訓練先鋒單位。", "manual": null, "status": "translated"}
 {"id": "f5a10c3f29ac4b18", "machine": "培養先鋒", "manual": null, "status": "translated"}
