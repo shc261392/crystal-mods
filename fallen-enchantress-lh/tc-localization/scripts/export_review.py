@@ -51,9 +51,7 @@ def is_name_like(text: str) -> bool:
         return False
     if "_" in text and " " not in text:  # internal tile/entity IDs
         return False
-    if text.lower().endswith((".png", ".xml", ".dds", ".tga", ".jpg")):
-        return False
-    return True
+    return not text.lower().endswith((".png", ".xml", ".dds", ".tga", ".jpg"))
 
 
 def esc(value: str) -> str:
