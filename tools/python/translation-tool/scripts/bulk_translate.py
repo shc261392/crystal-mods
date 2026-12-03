@@ -36,6 +36,7 @@ _PLACEHOLDER_RE = re.compile(
     r"(?<![0-9%])%(?:\d+\$)?[-+ 0#]*\d*(?:\.\d+)?[sdifuxXeEgGcC]"  # printf-style
     r"|\{\d+\}"                                           # {0}
     r"|<[^<>\n]{1,120}>"                                  # <name>, <color 1 0 0>
+    r"|\[[A-Za-z_][A-Za-z0-9_]*\]"                        # [L_LeaderName], [GenderHisHer]
     r"|\\[nrt]"                                           # literal \n \r \t
     r"|\r\n|\r|\n"                                        # real line breaks
 )
@@ -145,7 +146,7 @@ def _classify_placeholders(
     structural: list[str] = []
     for token in tokens:
         original = mapping.get(token, "")
-        if original.startswith("<"):
+        if original.startswith("<") or (original.startswith("[") and original.endswith("]")):
             tags.append(original)
             if _STRUCTURAL_TAG_RE.match(original):
                 structural.append(original)

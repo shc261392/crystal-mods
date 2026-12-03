@@ -33,15 +33,16 @@ deployment and keeps `.vortex_backup` copies of replaced files.
 | --- | ---: |
 | XML files scanned | 1,866 |
 | XML files with translatable elements | 1,814 |
-| Unique strings (XML + `.str` + SDNXL UI, deduplicated) | 14,489 |
-| Occurrences | 22,185 |
-| Source characters | 802,407 |
+| Unique strings (XML + `.str` + SDNXL UI, deduplicated) | 15,515 |
+| Occurrences | 23,457 |
+| Source characters | 1,026,353 |
 
 `<Translate>` lists mark localisable elements. Because 41 vanilla files have no
 `<Translate>` block (notably `CoreUnits.xml`), a curated display-field fallback
 also covers `DisplayName`, `UnitDisplayName`, `Description`, `Backstory`,
-`LorebookIntroText`, `Provides`, `Text`, `Title`, `Quote` and similar leaf
-fields. `FileName` is deliberately excluded (music asset names). Three vanilla
+`LorebookIntroText`, `Provides`, `Text`, `BodyText`, `LogText`,
+`ConversationText`, `ChoiceText`, `AnswerText`, header/tutorial text and
+similar leaf fields. `FileName` is deliberately excluded (music asset names). Three vanilla
 XML files have mismatched tags; the extractor is regex-based and handles them.
 
 ## Requirements
@@ -69,7 +70,7 @@ make fontenv
 make fonts FONT_PYTHON=.venv-font/bin/python
 ```
 
-Output: `dist/fallen-enchantress-lh-tc-v0.1.6.zip`.
+Output: `dist/fallen-enchantress-lh-tc-v0.1.7.zip`.
 
 ```bash
 # Export proofreading tables

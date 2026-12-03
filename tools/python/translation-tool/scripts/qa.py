@@ -25,6 +25,7 @@ PLACEHOLDER_RE = re.compile(
     r"(?<![0-9%])%(?:\d+\$)?[-+ 0#]*\d*(?:\.\d+)?[sdifuxXeEgGcC]"
     r"|\{\d+\}"
     r"|<[^<>\n]{1,120}>"
+    r"|\[[A-Za-z_][A-Za-z0-9_]*\]"
     r"|\\[nrt]"
     r"|\r\n|\r|\n"
 )
@@ -48,7 +49,7 @@ def _classify(text: str) -> tuple[list[str], list[str], list[str]]:
     structural: list[str] = []
     for match in PLACEHOLDER_RE.finditer(text):
         value = match.group(0)
-        if value.startswith("<"):
+        if value.startswith("<") or (value.startswith("[") and value.endswith("]")):
             tags.append(value)
             if _STRUCTURAL_TAG_RE.match(value):
                 structural.append(value)
