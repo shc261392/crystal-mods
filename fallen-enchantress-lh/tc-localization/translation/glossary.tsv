@@ -76,3 +76,12 @@ Controls	操作
 Scenario	劇情模式
 Scenarios	劇情模式
 Exit	退出
+
+# Game-sense terms (context-aware corrections)
+Train	訓練
+Tile	地塊
+Level	等級
+Equipment	裝備
+Item	物品
+Inventory	物品欄
+Fame	名聲

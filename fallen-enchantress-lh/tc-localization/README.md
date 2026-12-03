@@ -70,7 +70,7 @@ make fontenv
 make fonts FONT_PYTHON=.venv-font/bin/python
 ```
 
-Output: `dist/fallen-enchantress-lh-tc-v0.1.8.zip`.
+Output: `dist/fallen-enchantress-lh-tc-v0.1.9.zip`.
 
 ```bash
 # Export proofreading tables
