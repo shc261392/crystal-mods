@@ -17,10 +17,11 @@ A Vortex-installable zip (also usable as a manual overlay) containing:
 data/English/**.xml          translated XML, CP950
 data/English/elemental.str   translated string table, CP950 + CRLF
 SDNXL/**.xml                 translated UI overlays (menus, dialogs), CP950
-Fonts/NotoSansTC-*.ttf       OFL Noto Sans TC subsets
-Fonts/Register.ini           registers the two CJK faces
+Fonts/NotoSerifTC-*.ttf      OFL Noto Serif TC subsets (book/lore)
+Fonts/NotoSansTC-*.ttf       OFL Noto Sans TC subsets (UI)
+Fonts/Register.ini           registers the four CJK faces
 Fonts/NotoSansTC-OFL.txt     font licence
-FontSwap.ini                 remaps every game face to Noto Sans TC
+FontSwap.ini                 serif for book/lore, sans for UI
 ```
 
 The game install is **never modified** by the build. Vortex performs the
@@ -68,7 +69,7 @@ make fontenv
 make fonts FONT_PYTHON=.venv-font/bin/python
 ```
 
-Output: `dist/fallen-enchantress-lh-tc-v0.1.4.zip`.
+Output: `dist/fallen-enchantress-lh-tc-v0.1.5.zip`.
 
 ```bash
 # Export proofreading tables
@@ -131,12 +132,16 @@ uv run tl export translation --out /tmp/zh-TW.json --format json
 
 ## Fonts
 
-Noto Sans TC (SIL OFL 1.1) is instanced at weights 400/700 and subset to the
-characters used by the translation plus ASCII, Latin-1, CJK punctuation and
-full-width forms. `Register.ini` keeps its original four slots and puts the two
-CJK faces in slots 2 and 3 (`Noto Sans TC`, `Noto Sans TC Bold`);
-`FontSwap.ini` remaps every requested face to them, so titles and body text
-both render CJK. BankGothic and Trajan Pro stay registered for Latin text.
+The patch uses a hybrid pair, both SIL OFL 1.1 and subset to the translated
+characters plus ASCII, Latin-1, CJK punctuation and full-width forms:
+
+- **Noto Serif TC** (slots 0/1) for book/lore text and the serif display faces.
+- **Noto Sans TC** (slots 2/3) for menus, tooltips, buttons and body UI.
+
+`FontSwap.ini` maps Trajan Pro, Times New Roman and BankGothic to the serif
+faces, and Tahoma, Arial, Verdana, Tempus Sans and Segoe UI to the sans faces.
+`Register.ini` keeps four slots; the original Latin faces are no longer
+registered.
 
 `make fonts` writes `assets/fonts/charset.txt`; `make build` refuses to package
 a translation containing characters outside that set.

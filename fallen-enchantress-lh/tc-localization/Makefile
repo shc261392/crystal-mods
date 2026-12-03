@@ -11,7 +11,7 @@ GAME_DIR ?= /mnt/d/SteamLibrary/steamapps/common/FE Legendary Heroes
 PYTHON ?= python3
 TRANSLATE_PYTHON ?= $(PYTHON)
 FONT_PYTHON ?= .venv-font/bin/python
-VERSION ?= 0.1.4
+VERSION ?= 0.1.5
 STR_ENCODING ?= cp950
 XML_ENCODING ?= cp950
 RAISE_BUTTONS ?= 0
@@ -22,6 +22,10 @@ PKG := fallen-enchantress-lh-tc-v$(VERSION).zip
 NOTO_VF := .cache/NotoSansTC-VF.ttf
 NOTO_URL := https://github.com/notofonts/noto-cjk/raw/main/Sans/Variable/TTF/Subset/NotoSansTC-VF.ttf
 NOTO_SHA256 := ac091cc8cd19e848202afc8fe6d3809b4526c8fdbdb4be82da20c4f785949591
+
+NOTO_SERIF_VF := .cache/NotoSerifTC-VF.ttf
+NOTO_SERIF_URL := https://github.com/notofonts/noto-cjk/raw/main/Serif/Variable/TTF/Subset/NotoSerifTC-VF.ttf
+NOTO_SERIF_SHA256 := c2f466b741797d917aff27089f1c2eba2fe42c46ca410e2dbd39a8e95d0e5e3a
 
 .DEFAULT_GOAL := help
 
@@ -68,14 +72,19 @@ $(NOTO_VF):
 	curl -L --fail --retry 3 -o $@ "$(NOTO_URL)"
 	@echo "$(NOTO_SHA256)  $@" | sha256sum -c -
 
+$(NOTO_SERIF_VF):
+	@mkdir -p $(dir $(NOTO_SERIF_VF))
+	curl -L --fail --retry 3 -o $@ "$(NOTO_SERIF_URL)"
+	@echo "$(NOTO_SERIF_SHA256)  $@" | sha256sum -c -
+
 .PHONY: fontenv
 fontenv: ## Create a local venv with fontTools for `make fonts`
 	uv venv .venv-font
 	uv pip install --python .venv-font/bin/python fonttools
 
 .PHONY: fonts
-fonts: $(NOTO_VF) ## Regenerate the committed CJK subset fonts
-	$(FONT_PYTHON) scripts/build_font_assets.py --generate --source-vf $(NOTO_VF)
+fonts: $(NOTO_VF) $(NOTO_SERIF_VF) ## Regenerate the committed CJK subset fonts
+	$(FONT_PYTHON) scripts/build_font_assets.py --generate --source-vf $(NOTO_VF) --serif-vf $(NOTO_SERIF_VF)
 
 .PHONY: package
 package: ## Build the deterministic mod zip
