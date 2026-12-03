@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -33,6 +34,67 @@ from fe_common import (
     xml_escape,
     xml_unescape,
 )
+
+
+# Book/lore controls only break lines at spaces; unspaced Chinese runs past the
+# page. Hard-wrap these fields at the page width during the build.
+WRAP_TAGS = {"BodyText", "Backstory", "LorebookIntroText", "LongDescription"}
+_CJK_RE = re.compile(r"[\u3400-\u9fff]")
+_WRAP_TOKEN_RE = re.compile(
+    r"\[[A-Za-z_][A-Za-z0-9_]*\]"                     # [L_LeaderName]
+    r"|<[^<>\n]{1,120}>"                             # <tag>
+    r"|%[-+ 0#]*\d*(?:\.\d+)?[sdifuxXeEgGcC]|\{\d+\}"  # placeholders
+    r"|[A-Za-z0-9_'’.,:;!?()\-]+"                     # ASCII word
+    r"|\s+"                                          # whitespace
+    r"|.",                                           # any CJK/symbol
+    re.S,
+)
+
+
+def wrap_cjk(text: str, width: int) -> str:
+    """Hard-wrap CJK paragraphs to ``width`` characters, preserving paragraphs.
+
+    ASCII-only text is left alone. Existing newlines are paragraph breaks.
+    Placeholder tokens are kept intact.
+    """
+    if width <= 0:
+        return text
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    paragraphs = []
+    for paragraph in text.split("\n"):
+        if not paragraph.strip() or not _CJK_RE.search(paragraph):
+            paragraphs.append(paragraph)
+            continue
+        lines: list[str] = []
+        line = ""
+        count = 0
+        for token in _WRAP_TOKEN_RE.findall(paragraph):
+            if token.isspace():
+                if line and not line.endswith(" "):
+                    line += " "
+                continue
+            if token.startswith(("[", "<", "%", "{")):
+                token_width = 1
+            elif _CJK_RE.match(token):
+                token_width = 1
+            else:
+                token_width = len(token)
+            if count + token_width > width and line:
+                if token[0] in "。，！？；：、）】》」』":
+                    line += token
+                    lines.append(line.rstrip())
+                    line = ""
+                    count = 0
+                    continue
+                lines.append(line.rstrip())
+                line = ""
+                count = 0
+            line += token
+            count += token_width
+        if line.strip():
+            lines.append(line.rstrip())
+        paragraphs.append("\r\n".join(lines))
+    return "\r\n".join(paragraphs)
 
 
 def load_state(path: Path, require_final: bool) -> dict[str, str]:
@@ -66,6 +128,12 @@ def main() -> int:
         "--xml-encoding",
         default="cp950",
         help="Encoding for translated XML (the UI narrow-string path also uses the ANSI code page)",
+    )
+    ap.add_argument(
+        "--wrap-width",
+        type=int,
+        default=24,
+        help="Hard-wrap book/lore CJK text at this many characters (0 = disabled)",
     )
     ap.add_argument("--no-backup", action="store_true", help="Ignore .vortex_backup sources")
     args = ap.parse_args()
@@ -123,6 +191,8 @@ def main() -> int:
                 units_missing += 1
                 continue
             units_applied += 1
+            if match.tag in WRAP_TAGS:
+                target = wrap_cjk(target, args.wrap_width)
             replacements.append((match.start, match.end, xml_escape(target)))
 
         if replacements:

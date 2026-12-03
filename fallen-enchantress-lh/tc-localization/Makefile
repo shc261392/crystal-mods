@@ -11,9 +11,10 @@ GAME_DIR ?= /mnt/d/SteamLibrary/steamapps/common/FE Legendary Heroes
 PYTHON ?= python3
 TRANSLATE_PYTHON ?= $(PYTHON)
 FONT_PYTHON ?= .venv-font/bin/python
-VERSION ?= 0.1.7
+VERSION ?= 0.1.8
 STR_ENCODING ?= cp950
 XML_ENCODING ?= cp950
+WRAP_WIDTH ?= 23
 RAISE_BUTTONS ?= 12
 DIST := dist
 PAYLOAD := payload
@@ -61,7 +62,8 @@ clean-payload:
 .PHONY: apply
 apply: clean-payload ## Write translated XML/STR files into payload/
 	$(PYTHON) scripts/apply.py --game-dir "$(GAME_DIR)" \
-		--str-encoding "$(STR_ENCODING)" --xml-encoding "$(XML_ENCODING)"
+		--str-encoding "$(STR_ENCODING)" --xml-encoding "$(XML_ENCODING)" \
+		--wrap-width "$(WRAP_WIDTH)"
 
 .PHONY: assets
 assets: ## Copy fonts + write Register.ini/FontSwap.ini into payload/
