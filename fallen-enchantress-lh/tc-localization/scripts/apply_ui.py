@@ -40,6 +40,7 @@ def main() -> int:
     ap.add_argument("--map", type=Path, default=Path("ui/sdnxl.tsv"))
     ap.add_argument("--out", type=Path, default=Path("payload"))
     ap.add_argument("--raise-buttons", type=int, default=0)
+    ap.add_argument("--no-backup", action="store_true", help="Ignore .vortex_backup sources")
     args = ap.parse_args()
 
     mapping = load_map(args.map)
@@ -51,7 +52,12 @@ def main() -> int:
     replacements = 0
     for path in sorted(root.rglob("*.xml")):
         rel = path.relative_to(root.parent)
-        text = path.read_bytes().decode("latin-1")
+        source = path
+        if not args.no_backup:
+            backup = path.with_name(path.name + ".vortex_backup")
+            if backup.is_file():
+                source = backup
+        text = source.read_bytes().decode("latin-1")
         changed = False
 
         def sub(m: re.Match[str]) -> str:

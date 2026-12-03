@@ -2520,7 +2520,7 @@
 {"id": "e66a33b128143bae", "machine": "我很感激你的提議，但目前我不需要你。", "manual": null, "status": "translated"}
 {"id": "0568d541cc1fb62f", "machine": "決不！", "manual": null, "status": "translated"}
 {"id": "5e9889c6d15e4b2c", "machine": "你的貪婪讓我感到好笑。", "manual": null, "status": "translated"}
-{"id": "b8b9f1367ad62698", "machine": "不。", "manual": null, "status": "translated"}
+{"id": "b8b9f1367ad62698", "machine": "不。", "manual": "否。", "status": "reviewed"}
 {"id": "1d4984728784bcd1", "machine": "出色的。您將為我們的王國錦上添花。", "manual": null, "status": "translated"}
 {"id": "a320672f4c406138", "machine": "好吧，但是如果你敢越過我，你就會碰到我的刀尖。", "manual": null, "status": "translated"}
 {"id": "29241bac6f4458c3", "machine": "你將學會欣賞我的規則。", "manual": null, "status": "translated"}
@@ -7174,7 +7174,7 @@
 {"id": "0acaecea60cac27c", "machine": "“有什麼工作要做嗎？”\r\n\r\n 旅店老闆想了想：“也不是。附近有一個山洞，有幾個冒險者消失了。但我們遠離它。我不知道會有人僱你去看看，但冒險者身上可能有一些值錢的東西。”", "manual": null, "status": "translated"}
 {"id": "f42ecc0a7baaec8c", "machine": "搜尋洞穴的後面，你會發現冒險者的遺骸。", "manual": null, "status": "translated"}
 {"id": "b179576604276311", "machine": "看看這個山洞。", "manual": null, "status": "translated"}
-{"id": "c53c562dab4b33b3", "machine": "是的。", "manual": null, "status": "translated"}
+{"id": "c53c562dab4b33b3", "machine": "是的。", "manual": "是。", "status": "reviewed"}
 {"id": "cadd6044c5c35b58", "machine": "不，暫時別管它。", "manual": null, "status": "translated"}
 {"id": "36b61e3c4343ebe7", "machine": "殺死洞熊！", "manual": null, "status": "translated"}
 {"id": "cdeea7c41fbef43a", "machine": "地窖下面", "manual": null, "status": "translated"}
@@ -7480,7 +7480,7 @@
 {"id": "5a2a451f55433ce4", "machine": "“很多人挑戰了我的傀儡，”邁赫蘭說道，“沒有人打敗過他們。我有更強大的武器作為獎勵。”", "manual": null, "status": "translated"}
 {"id": "65706e8cbd5b6933", "machine": "贏得第一場戰鬥。", "manual": null, "status": "translated"}
 {"id": "677b9a424723157e", "machine": "贏得第一場戰鬥", "manual": null, "status": "translated"}
-{"id": "5397e0583f14f6c8", "machine": "是的", "manual": null, "status": "translated"}
+{"id": "5397e0583f14f6c8", "machine": "是的", "manual": "是", "status": "reviewed"}
 {"id": "9d0a0a08575d8da5", "machine": "不，我已經結束了錦標賽", "manual": null, "status": "translated"}
 {"id": "e0e83243903ac369", "machine": "擊敗普拉利烏斯", "manual": null, "status": "translated"}
 {"id": "778ffef83858e696", "machine": "殺死他並進入下一輪。", "manual": null, "status": "translated"}
@@ -11996,7 +11996,7 @@
 {"id": "2444928438f54ef4", "machine": "分配", "manual": null, "status": "translated"}
 {"id": "d0eb7c72836b79f4", "machine": "你的主權已經升級了", "manual": null, "status": "translated"}
 {"id": "e3febb0066f98d16", "machine": "%s已升級", "manual": null, "status": "translated"}
-{"id": "9ce3bd4224c8c178", "machine": "好的", "manual": null, "status": "translated"}
+{"id": "9ce3bd4224c8c178", "machine": "好的", "manual": "確定", "status": "reviewed"}
 {"id": "fdb4b8b852306c0c", "machine": "選擇你的升級特質！", "manual": null, "status": "translated"}
 {"id": "c6c70aa780a6fcce", "machine": "目前的特點：", "manual": null, "status": "translated"}
 {"id": "7553bfe962de8af5", "machine": "受影響的統計資料", "manual": null, "status": "translated"}
@@ -12556,9 +12556,9 @@
 {"id": "6403f2b7eb2aaafe", "machine": "新的", "manual": null, "status": "translated"}
 {"id": "e963907dac5cd5c0", "machine": "消除", "manual": null, "status": "translated"}
 {"id": "6e157c5da4410b7e", "machine": "創造", "manual": null, "status": "translated"}
-{"id": "816c52fd2bdd94a6", "machine": "不", "manual": null, "status": "translated"}
+{"id": "816c52fd2bdd94a6", "machine": "不", "manual": "否", "status": "reviewed"}
 {"id": "835fe32e11d06c07", "machine": "歷史：", "manual": null, "status": "translated"}
-{"id": "b0a98216a32426b9", "machine": "好的", "manual": null, "status": "translated"}
+{"id": "b0a98216a32426b9", "machine": "好的", "manual": "確定", "status": "reviewed"}
 {"id": "efc007a393f66cdb", "machine": "節省", "manual": null, "status": "translated"}
 {"id": "f760e3c2ce80ab16", "machine": "儲存遊戲", "manual": null, "status": "translated"}
 {"id": "802aa657657737bf", "machine": "載入遊戲", "manual": null, "status": "translated"}
